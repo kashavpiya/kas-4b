@@ -1,40 +1,6 @@
-import json
-import os
-import string
-
 from decision_index.engines.base import Engine, Unsupported
 
-SYSTEM = (
-    "You are a decision engine. Read the JSON object carefully, "
-    "then output exactly one option key from the options field. "
-    "Output only the key, nothing else."
-)
-
-
-def _build_payload(state, q_type, q_instructions, q_criteria, labels):
-    """Build the JSON payload dict and return (payload, original_keys).
-
-    For choice questions options maps label → description.
-    For noul the two labels map to "No" and "Yes".
-    Returns the original option keys in the same order as labels so the
-    caller can map probabilities back.
-    """
-    if q_type == "choice":
-        keys = list(q_criteria)
-        options = {}
-        for label, key in zip(labels, keys):
-            desc = q_criteria[key]
-            options[label] = desc if desc is not None else key
-    else:
-        keys = ["false", "true"]
-        options = {labels[0]: "No", labels[1]: "Yes"}
-
-    payload = {}
-    if state not in ("", None, {}, []):
-        payload["state"] = state
-    payload["question"] = q_instructions
-    payload["options"] = options
-    return payload, keys
+from .prompts import alphabet, build_payload as _build_payload, encode_prompt
 
 
 class KasEngine(Engine):
@@ -99,19 +65,15 @@ class KasEngine(Engine):
             .eval()
         )
 
-        self._has_template = bool(getattr(self.tok, "chat_template", None))
+        config = getattr(self.mdl.config, "text_config", self.mdl.config)
+        self._reuse = "linear_attention" not in (getattr(config, "layer_types", None) or [])
         raw_limit = (
-            getattr(self.mdl.config, "max_position_embeddings", None)
+            getattr(config, "max_position_embeddings", None)
             or getattr(self.tok, "model_max_length", None)
         )
         self.limit = min(raw_limit, int(max_tokens)) if max_tokens else raw_limit
 
-        self._labels = self._build_labels()
-        # token id for each label string — used to read logits at generation pos
-        self._label_tok_ids = [
-            self.tok(lbl, add_special_tokens=False)["input_ids"][0]
-            for lbl in self._labels
-        ]
+        self._labels, self._label_tok_ids = alphabet(self.tok)
 
         self._kv = None        # DynamicCache; None until first forward
         self._kv_ids: list = []  # full prompt ids whose KV is currently cached
@@ -130,80 +92,22 @@ class KasEngine(Engine):
                 "Options mapped to single-token uppercase labels (A–Z then "
                 "two-letter). JSON prompt optionally repeated once. Label logits "
                 "at the generation position divided by temperature, softmaxed to "
-                "probabilities. Over-context prompts refused, never truncated."
+                "probabilities. Single-copy fallback before refusal, never truncated."
             ),
         }
 
     # ------------------------------------------------------------------
-    # Label vocabulary
-    # ------------------------------------------------------------------
-
-    def _build_labels(self) -> list:
-        """Return the first 255 single-token uppercase labels for this tokenizer."""
-        tok = self.tok
-        labels = []
-        for c in string.ascii_uppercase:
-            if len(tok(c, add_special_tokens=False)["input_ids"]) == 1:
-                labels.append(c)
-        for a in string.ascii_uppercase:
-            for b in string.ascii_uppercase:
-                if len(labels) >= 255:
-                    break
-                combo = a + b
-                if len(tok(combo, add_special_tokens=False)["input_ids"]) == 1:
-                    labels.append(combo)
-            if len(labels) >= 255:
-                break
-        if len(labels) < 255:
-            raise RuntimeError(
-                f"Tokenizer yields only {len(labels)} single-token labels; "
-                "need 255. Extend _build_labels for this tokenizer."
+    # Render a single copy when the repeated prompt would overflow.
+    def _tokenize(self, state, question):
+        try:
+            payload, keys = _build_payload(
+                state, question["type"], question.get("instructions", ""),
+                question.get("criteria"), self._labels,
             )
-        return labels[:255]
-
-    # ------------------------------------------------------------------
-    # Prompt construction
-    # ------------------------------------------------------------------
-
-    def _prompt_text(self, state, q_type, q_instructions, q_criteria, n_opts) -> str:
-        labels = self._labels[:n_opts]
-        payload, _ = _build_payload(state, q_type, q_instructions, q_criteria, labels)
-        body = json.dumps(payload, ensure_ascii=False, separators=(", ", ": "))
-        if self.repeat_prompt:
-            body = body + "\n\nLet me repeat that:\n\n" + body
-        if self._has_template:
-            msgs = [
-                {"role": "system", "content": SYSTEM},
-                {"role": "user", "content": body},
-            ]
-            try:
-                return self.tok.apply_chat_template(
-                    msgs, tokenize=False, add_generation_prompt=True,
-                    enable_thinking=False,
-                )
-            except TypeError:
-                # tokenizer doesn't accept enable_thinking
-                return self.tok.apply_chat_template(
-                    msgs, tokenize=False, add_generation_prompt=True,
-                )
-        return SYSTEM + "\n\n" + body + "\nAnswer:"
-
-    def _tokenize(self, state, question) -> tuple:
-        """Return (token_ids, n_options) for one question."""
-        n = len(question["criteria"]) if question["type"] == "choice" else 2
-        text = self._prompt_text(
-            state,
-            question["type"],
-            question.get("instructions", ""),
-            question.get("criteria", {}),
-            n,
-        )
-        ids = self.tok(text, add_special_tokens=False)["input_ids"]
-        return ids, n
-
-    # ------------------------------------------------------------------
-    # KV-cache prefix reuse
-    # ------------------------------------------------------------------
+            ids, repeated = encode_prompt(self.tok, payload, self.limit, self.repeat_prompt)
+        except ValueError as exc:
+            raise Unsupported(str(exc)) from exc
+        return ids, keys, repeated
 
     def _prefix_len(self, ids: list) -> int:
         """Length of shared prefix between ids and the currently cached sequence.
@@ -227,6 +131,11 @@ class KasEngine(Engine):
         """
         torch = self.torch
         from transformers import DynamicCache
+
+        if not self._reuse:
+            with torch.inference_mode():
+                x = torch.tensor([ids], device=self.device)
+                return self.mdl(input_ids=x, use_cache=False).logits[0, -1].float()
 
         if p == 0 or self._kv is None:
             self._kv = DynamicCache()
@@ -258,15 +167,9 @@ class KasEngine(Engine):
             if q["type"] not in ("choice", "noul"):
                 raise Unsupported("unsupported question type: " + str(q["type"]))
 
-            ids, n_opts = self._tokenize(state, q)
-
-            if len(ids) > self.limit:
-                raise Unsupported(
-                    f"prompt ({len(ids)} tokens) exceeds context limit ({self.limit})"
-                )
-
-            keys = list(q["criteria"]) if q["type"] == "choice" else ["false", "true"]
-            p = self._prefix_len(ids) if self._kv is not None else 0
+            ids, keys, repeated = self._tokenize(state, q)
+            n_opts = len(keys)
+            p = self._prefix_len(ids) if self._reuse and self._kv is not None else 0
 
             logits_full = self._forward(ids, p)
             self._kv_ids = ids  # update cached prefix tracking
@@ -287,6 +190,7 @@ class KasEngine(Engine):
             raw[k] = {
                 "label_logits": dict(zip(keys, raw_logits.tolist())),
                 "prompt_tokens": len(ids),
+                "repeated": repeated,
                 "cached_prefix_tokens": p,
             }
 

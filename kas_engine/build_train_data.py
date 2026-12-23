@@ -12,17 +12,25 @@ Output:
 """
 from __future__ import annotations
 
+import argparse
 import gzip
-import hashlib
 import json
 import os
 import random
-import string
-import sys
+from collections import Counter
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "decision-index"))
+if __package__:
+    from .prompts import alphabet, build_payload, messages_for
+else:  # Direct script invocation
+    from prompts import alphabet, build_payload, messages_for
 
-from decision_index.suite.io import read_jsonl
+
+def read_jsonl(path):
+    with open(path, encoding="utf-8") as stream:
+        for line in stream:
+            if line.strip():
+                yield json.loads(line)
+
 
 # ── Paths ──────────────────────────────────────────────────────────────────
 
@@ -35,11 +43,6 @@ SUITE_V2_GZ = os.path.join(ROOT, "work", "artifacts", "benchmark-suite",
 OUT_DIR = os.path.join(ROOT, "work", "train")
 SEED = 0xA55
 
-SYSTEM = (
-    "You are a decision engine. Read the JSON object carefully, "
-    "then output exactly one option key from the options field. "
-    "Output only the key, nothing else."
-)
 
 # ── Sampling targets ────────────────────────────────────────────────────────
 # (filename_stem, max_rows)
@@ -64,86 +67,33 @@ TARGETS: list[tuple[str, int]] = [
 
 # ── Label helpers ───────────────────────────────────────────────────────────
 
-def _label_list() -> list[str]:
-    labels = list(string.ascii_uppercase)
-    for a in string.ascii_uppercase:
-        for b in string.ascii_uppercase:
-            labels.append(a + b)
-            if len(labels) >= 255:
-                return labels
-    return labels
-
-
-LABELS = _label_list()
-
-
-def _build_payload(state, q_type, q_instructions, q_criteria, n_opts: int):
-    """Return (payload_dict, ordered_original_keys)."""
-    labels = LABELS[:n_opts]
-    if q_type == "choice":
-        keys = list(q_criteria)
-        options = {}
-        for lbl, key in zip(labels, keys):
-            desc = q_criteria[key]
-            options[lbl] = desc if desc is not None else key
-    else:
-        keys = ["false", "true"]
-        options = {labels[0]: "No", labels[1]: "Yes"}
-    payload: dict = {}
-    if state not in ("", None, {}, []):
-        payload["state"] = state
-    payload["question"] = q_instructions
-    payload["options"] = options
-    return payload, keys
-
-
-def row_to_messages(row: dict) -> list[dict] | None:
-    """Convert a normalized row to a list of training (messages, answer_label) tuples.
-
-    Returns None if the row has no scoreable question (all expected=None).
-    Each tuple is (messages_list, answer_label_str, question_key).
-    """
-    state = row.get("state", {})
-    questions = row.get("questions", {})
-    expected = row.get("expected", {})
+def row_to_messages(row, labels, skipped):
     results = []
-
-    for qk, q in questions.items():
-        exp_val = expected.get(qk)
-        if exp_val is None:
-            continue  # no ground truth — skip
-
-        q_type = q.get("type", "choice")
-        q_instr = q.get("instructions", "")
-        q_crit = q.get("criteria", {})
-
-        if q_type not in ("choice", "noul"):
+    for key, question in row.get("questions", {}).items():
+        target = row.get("expected", {}).get(key)
+        kind = question.get("type", "choice")
+        if target is None:
+            skipped["missing_target"] += 1
             continue
-
-        n_opts = len(q_crit) if q_type == "choice" else 2
-        if n_opts < 2:
+        if kind not in ("choice", "noul"):
+            skipped["unsupported_type"] += 1
             continue
-
-        payload, orig_keys = _build_payload(state, q_type, q_instr, q_crit, n_opts)
-
-        # Map expected original key → label
+        if kind == "noul" and isinstance(target, bool):
+            target = str(target).lower()
         try:
-            idx = orig_keys.index(exp_val)
+            payload, keys = build_payload(row.get("state"), kind, question.get("instructions", ""),
+                                          question.get("criteria"), labels)
         except ValueError:
-            continue  # expected not found in options
-        label = LABELS[idx]
-
-        body = json.dumps(payload, ensure_ascii=False, separators=(", ", ": "))
-        user_content = body + "\n\nLet me repeat that:\n\n" + body
-
-        messages = [
-            {"role": "system", "content": SYSTEM},
-            {"role": "user", "content": user_content},
-            {"role": "assistant", "content": label},
-        ]
-        results.append((messages, label, qk))
-
-    return results if results else None
+            skipped["invalid_option_count"] += 1
+            continue
+        if target not in keys:
+            skipped["invalid_target"] += 1
+            continue
+        label = labels[keys.index(target)]
+        messages = messages_for(payload)
+        messages.append({"role": "assistant", "content": label})
+        results.append((messages, label, key, len(keys)))
+    return results
 
 
 # ── Main ────────────────────────────────────────────────────────────────────
@@ -161,6 +111,11 @@ def build_blocklist() -> set[str]:
 
 
 def main():
+    from transformers import AutoTokenizer
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--tokenizer", required=True)
+    args = parser.parse_args()
+    labels, _ = alphabet(AutoTokenizer.from_pretrained(args.tokenizer))
     os.makedirs(OUT_DIR, exist_ok=True)
     rng = random.Random(SEED)
 
@@ -184,6 +139,7 @@ def main():
             print(f"  SKIP {fname} (not found)", flush=True)
             continue
 
+        skipped = Counter()
         pool: list[dict] = []
         skipped_blocked = 0
         skipped_no_answer = 0
@@ -191,12 +147,12 @@ def main():
             if r["id"] in blocklist:
                 skipped_blocked += 1
                 continue
-            tuples = row_to_messages(r)
+            tuples = row_to_messages(r, labels, skipped)
             if not tuples:
                 skipped_no_answer += 1
                 continue
             # Flatten multi-question rows — each question becomes one training ex
-            for messages, label, qk in tuples:
+            for messages, label, qk, count in tuples:
                 pool.append({
                     "messages": messages,
                     "meta": {
@@ -204,7 +160,7 @@ def main():
                         "question_key": qk,
                         "benchmark": stem,
                         "answer_label": label,
-                        "n_options": len(messages[1]["content"].split('"options"')[1].split('"')[1::2]) // 2,
+                        "n_options": count,
                     },
                 })
 
@@ -214,6 +170,8 @@ def main():
 
         stats[stem] = {
             "pool_size": len(pool),
+            "skipped_questions": dict(skipped),
+            "label_counts": dict(Counter(x["meta"]["answer_label"] for x in sampled)),
             "target": target,
             "sampled": len(sampled),
             "skipped_blocked": skipped_blocked,
@@ -234,26 +192,12 @@ def main():
     stats_path = os.path.join(OUT_DIR, "stats.json")
     total = sum(s["sampled"] for s in stats.values())
     with open(stats_path, "w") as f:
-        json.dump({"total": total, "seed": SEED, "benchmarks": stats}, f, indent=2)
+        json.dump({"tokenizer": args.tokenizer, "total": total, "seed": SEED, "benchmarks": stats}, f, indent=2)
 
     print(f"\nDone. {total:,} training rows → {out_path}", flush=True)
     print(f"Stats → {stats_path}", flush=True)
 
-    # Print option count distribution
-    from collections import Counter
-    opt_counts: Counter = Counter()
-    for row in train_rows:
-        # Count options from messages — assistant content is the label
-        user_msg = row["messages"][1]["content"]
-        # Count option keys in first half (before repeat)
-        first_half = user_msg.split("\n\nLet me repeat that:")[0]
-        try:
-            payload = json.loads(first_half)
-            n = len(payload.get("options", {}))
-            opt_counts[n] += 1
-        except Exception:
-            pass
-
+    opt_counts = Counter(row["meta"]["n_options"] for row in train_rows)
     print("\nOption count distribution:")
     for k in sorted(opt_counts):
         pct = 100 * opt_counts[k] / total
