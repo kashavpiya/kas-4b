@@ -1,0 +1,270 @@
+{
+  "run_date_utc": "2026-12-23",
+  "model_id": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "python": "3.13.18",
+  "train_sha": "af6ed2f07bf095b3",
+  "dev_sha": "ddf1bd2206b7dba2",
+  "cal_sha": "adcabbc8daf7a898",
+  "base_eval": {
+    "arms": {
+      "once_raw": {
+        "n": 193,
+        "correct": 121,
+        "acc": 0.6269,
+        "nll": 2.7221,
+        "brier": 0.6529,
+        "mean_p_Lq": 0.5872,
+        "mean_p_Lp": 0.0975,
+        "argmax_Lp": 12,
+        "by_skill": {
+          "arithmetic_symbolic": {
+            "correct": 7,
+            "n": 25,
+            "acc": 0.28
+          },
+          "code_execution": {
+            "correct": 7,
+            "n": 25,
+            "acc": 0.28
+          },
+          "policy_entailment": {
+            "correct": 17,
+            "n": 25,
+            "acc": 0.68
+          },
+          "rare_positive": {
+            "correct": 18,
+            "n": 25,
+            "acc": 0.72
+          },
+          "retrieval_catalog": {
+            "correct": 33,
+            "n": 43,
+            "acc": 0.7674
+          },
+          "state_workflow": {
+            "correct": 16,
+            "n": 25,
+            "acc": 0.64
+          },
+          "tool_selection": {
+            "correct": 23,
+            "n": 25,
+            "acc": 0.92
+          }
+        },
+        "retrieval_le68": {
+          "correct": 23,
+          "n": 25
+        },
+        "retrieval_ge69": {
+          "correct": 10,
+          "n": 18
+        },
+        "rare_positive": {
+          "tp": 3,
+          "fp": 6,
+          "fn": 1,
+          "precision": 0.3333,
+          "recall": 0.75,
+          "f1": 0.4615
+        }
+      },
+      "exact_lastmap": {
+        "n": 187,
+        "correct": 138,
+        "acc": 0.738,
+        "nll": 2.5793,
+        "brier": 0.5001,
+        "mean_p_Lq": 0.66,
+        "mean_p_Lp": 0.0782,
+        "argmax_Lp": 9,
+        "by_skill": {
+          "arithmetic_symbolic": {
+            "correct": 12,
+            "n": 25,
+            "acc": 0.48
+          },
+          "code_execution": {
+            "correct": 8,
+            "n": 25,
+            "acc": 0.32
+          },
+          "policy_entailment": {
+            "correct": 18,
+            "n": 25,
+            "acc": 0.72
+          },
+          "rare_positive": {
+            "correct": 25,
+            "n": 25,
+            "acc": 1.0
+          },
+          "retrieval_catalog": {
+            "correct": 35,
+            "n": 37,
+            "acc": 0.9459
+          },
+          "state_workflow": {
+            "correct": 16,
+            "n": 25,
+            "acc": 0.64
+          },
+          "tool_selection": {
+            "correct": 24,
+            "n": 25,
+            "acc": 0.96
+          }
+        },
+        "retrieval_le68": {
+          "correct": 24,
+          "n": 25
+        },
+        "retrieval_ge69": {
+          "correct": 11,
+          "n": 12
+        },
+        "rare_positive": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "rotated_lastmap": {
+        "n": 122,
+        "correct": 48,
+        "acc": 0.3934,
+        "nll": 6.136,
+        "brier": 1.1021,
+        "mean_p_Lq": 0.3846,
+        "mean_p_Lp": 0.4003,
+        "argmax_Lp": 48,
+        "by_skill": {
+          "arithmetic_symbolic": {
+            "correct": 10,
+            "n": 25,
+            "acc": 0.4
+          },
+          "code_execution": {
+            "correct": 6,
+            "n": 25,
+            "acc": 0.24
+          },
+          "policy_entailment": {
+            "correct": 6,
+            "n": 10,
+            "acc": 0.6
+          },
+          "retrieval_catalog": {
+            "correct": 11,
+            "n": 37,
+            "acc": 0.2973
+          },
+          "tool_selection": {
+            "correct": 15,
+            "n": 25,
+            "acc": 0.6
+          }
+        },
+        "retrieval_le68": {
+          "correct": 7,
+          "n": 25
+        },
+        "retrieval_ge69": {
+          "correct": 4,
+          "n": 12
+        }
+      },
+      "keep_letters_lastmap": {
+        "n": 122,
+        "correct": 73,
+        "acc": 0.5984,
+        "nll": 2.3467,
+        "brier": 0.7033,
+        "mean_p_Lq": 0.6037,
+        "mean_p_Lp": 0.0698,
+        "argmax_Lp": 8,
+        "by_skill": {
+          "arithmetic_symbolic": {
+            "correct": 7,
+            "n": 25,
+            "acc": 0.28
+          },
+          "code_execution": {
+            "correct": 4,
+            "n": 25,
+            "acc": 0.16
+          },
+          "policy_entailment": {
+            "correct": 5,
+            "n": 10,
+            "acc": 0.5
+          },
+          "retrieval_catalog": {
+            "correct": 33,
+            "n": 37,
+            "acc": 0.8919
+          },
+          "tool_selection": {
+            "correct": 24,
+            "n": 25,
+            "acc": 0.96
+          }
+        },
+        "retrieval_le68": {
+          "correct": 23,
+          "n": 25
+        },
+        "retrieval_ge69": {
+          "correct": 10,
+          "n": 12
+        }
+      }
+    },
+    "paired": {
+      "rotated_lastmap_vs_exact_lastmap": {
+        "n": 122,
+        "fixes": 7,
+        "harms": 42,
+        "net": -35
+      },
+      "keep_letters_lastmap_vs_exact_lastmap": {
+        "n": 122,
+        "fixes": 3,
+        "harms": 13,
+        "net": -10
+      },
+      "rotated_lastmap_vs_keep_letters_lastmap": {
+        "n": 122,
+        "fixes": 13,
+        "harms": 38,
+        "net": -25
+      },
+      "exact_lastmap_vs_once_raw": {
+        "n": 187,
+        "fixes": 21,
+        "harms": 1,
+        "net": 20
+      }
+    },
+    "matched_n": 122,
+    "matched_acc": {
+      "once_raw": 0.582,
+      "exact_lastmap": 0.6803,
+      "rotated_lastmap": 0.3934,
+      "keep_letters_lastmap": 0.5984
+    },
+    "eval_seconds": 232.25,
+    "skipped": {
+      "once_raw": 6,
+      "exact_lastmap": 12,
+      "rotated_lastmap": 12,
+      "keep_letters_lastmap": 12
+    }
+  },
+  "training_error_caught": "GradScaler fp16 initial overflow tripped clip_grad_norm_(..., error_if_nonfinite=True) before scaler.step could back off. Fixed to error_if_nonfinite=False + overflow counter + init_scale=1024."
+}

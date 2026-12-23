@@ -1,0 +1,99 @@
+{
+  "run_date_utc": "2026-12-23",
+  "runtime_cleaned_up": true,
+  "results": {
+    "model": "Qwen/Qwen3-4B",
+    "rev": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "cls": "Qwen3ForCausalLM",
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "tf": "5.27.1",
+    "peft": "0.22.0",
+    "bnb": "0.51.0",
+    "trainable": 5898240,
+    "load_s": 111.12,
+    "mem_load_GiB": 3.944,
+    "phase_a": {
+      "status": "PASS",
+      "tokens": 4384,
+      "s": 24.148,
+      "tok_s": 181.54,
+      "steps": [
+        {
+          "step": 0,
+          "loss": 0.0,
+          "gn": 0.0002,
+          "s": 14.83,
+          "tok_s": 146.78
+        },
+        {
+          "step": 1,
+          "loss": 0.0,
+          "gn": 0.0,
+          "s": 9.32,
+          "tok_s": 236.84
+        }
+      ],
+      "peak_GiB": 4.113,
+      "cache_diff": 0.0,
+      "reload_diff": 0.0
+    },
+    "phase_b": {
+      "status": "PASS",
+      "s": 32.88,
+      "rng_exact": true,
+      "max_loss_diff": 0.0,
+      "max_weight_diff": 0.0,
+      "max_logit_diff": 0.0
+    },
+    "phase_c": {
+      "status": "PASS",
+      "tokens": 23442,
+      "s": 44.28,
+      "tok_s": 529.36,
+      "peak_alloc_GiB": 4.305,
+      "peak_res_GiB": 4.906,
+      "dev_before": {
+        "loss": 0.1862,
+        "acc": 0.9375,
+        "ok": 30
+      },
+      "dev_after": {
+        "loss": 0.0,
+        "acc": 1.0,
+        "ok": 32
+      },
+      "steps": [
+        {
+          "step": 0,
+          "loss": 0.0,
+          "tok": 5948,
+          "s": 11.17,
+          "tok_s": 532.73
+        },
+        {
+          "step": 1,
+          "loss": 0.0,
+          "tok": 5794,
+          "s": 10.99,
+          "tok_s": 527.19
+        },
+        {
+          "step": 2,
+          "loss": 0.0,
+          "tok": 5844,
+          "s": 10.92,
+          "tok_s": 535.19
+        },
+        {
+          "step": 3,
+          "loss": 0.0,
+          "tok": 5856,
+          "s": 11.21,
+          "tok_s": 522.47
+        }
+      ]
+    }
+  },
+  "note": "Losses rounded to 0.0 because base Qwen3-4B is already near-100% confident on trivial synthetic box-count / tool_fixtures prompts (gn=0.0002 at step 0 confirms live gradients). Pipeline and timing comparison only, not a benchmark."
+}

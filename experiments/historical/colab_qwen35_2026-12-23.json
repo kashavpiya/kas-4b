@@ -1,0 +1,133 @@
+{
+  "run_date_utc": "2026-12-23",
+  "runtime_cleaned_up": true,
+  "results": {
+    "model_id": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "model_class": "Qwen3_5ForCausalLM",
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "transformers": "5.27.1",
+    "peft": "0.22.0",
+    "bitsandbytes": "0.51.0",
+    "has_fla": false,
+    "has_causal_conv1d": false,
+    "layer_types": {
+      "linear_attention": 24,
+      "full_attention": 8
+    },
+    "trainable_params": 1835008,
+    "total_params": 2423041024,
+    "adapted_tensor_count": 32,
+    "use_cache_config": false,
+    "load_seconds": 153.511,
+    "mem_after_load_GiB": 5.274,
+    "phase_a_smoke": {
+      "status": "PASS",
+      "steps": 2,
+      "examples": 32,
+      "tokens": 4416,
+      "seconds": 418.951,
+      "tokens_per_second": 10.54,
+      "peak_alloc_GiB": 5.372,
+      "peak_reserved_GiB": 5.412,
+      "step_losses": [
+        0.083199,
+        0.006547
+      ],
+      "grad_norms": [
+        4.738732,
+        0.333945
+      ],
+      "adapter_restore": true,
+      "zero_logit_diff": 3.194895,
+      "reload_logit_diff": 0.0,
+      "no_cache_leak_max_diff": 0.0
+    },
+    "phase_b_resume_attempt_1": {
+      "status": "FAIL",
+      "error": "RuntimeError('a leaf Variable that requires grad is being used in an in-place operation.')",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/ipykernel_1414/532524687.py\", line 84, in <cell line: 0>\n    p.zero_()\n    ~~~~~~~^^\nRuntimeError: a leaf Variable that requires grad is being used in an in-place operation.\n",
+      "root_cause": "Test harness bug in Phase B: p.zero_() called without torch.no_grad(). Fixed in experiments/make_resume_smoke.py and cell 6 of the Drive notebook."
+    },
+    "phase_b_resume": {
+      "status": "PASS",
+      "total_seconds": 439.251,
+      "tokens_ran": 6632,
+      "peak_alloc_GiB": 5.385,
+      "peak_reserved_GiB": 5.426,
+      "rng_exact": true,
+      "scaler_exact": true,
+      "cursor_exact": true,
+      "max_lr_diff": 0.0,
+      "max_loss_diff": 3.872373781632632e-07,
+      "max_grad_diff": 9.912066161632538e-06,
+      "max_weight_diff": 4.202593117952347e-06,
+      "max_logit_diff": 0.0110015869140625,
+      "note": "Fresh optimizer/scaler/scheduler/RNG/cursor loaded from disk tempfile inside same Python process. Passed assert_close(rtol=1e-3, atol=1e-3). First training cell in a fresh runtime absorbs ~7 min cold-start warmup (439.251s vs 74.542s for 23,570 warm tokens in Phase C)."
+    },
+    "phase_c_pilot": {
+      "status": "PASS",
+      "fixture_only_not_benchmark": true,
+      "steps_completed": 4,
+      "steps_requested": 4,
+      "stopped_early": false,
+      "train_examples": 64,
+      "train_tokens": 23570,
+      "train_seconds": 74.542,
+      "train_tokens_per_second": 316.2,
+      "total_pilot_seconds": 96.987,
+      "peak_alloc_GiB": 5.48,
+      "peak_reserved_GiB": 6.611,
+      "dev_before": {
+        "n": 32,
+        "loss": 0.0989,
+        "acc": 0.9688,
+        "correct": 31,
+        "tokens": 11700
+      },
+      "dev_after": {
+        "n": 32,
+        "loss": 0.0006,
+        "acc": 1.0,
+        "correct": 32,
+        "tokens": 11700
+      },
+      "step_logs": [
+        {
+          "step": 0,
+          "loss": 0.0236,
+          "grad_norm": 1.6873,
+          "tokens": 5980,
+          "seconds": 18.52,
+          "tokens_per_second": 322.95
+        },
+        {
+          "step": 1,
+          "loss": 0.038,
+          "grad_norm": 2.92,
+          "tokens": 5826,
+          "seconds": 18.36,
+          "tokens_per_second": 317.29
+        },
+        {
+          "step": 2,
+          "loss": 0.0059,
+          "grad_norm": 0.4605,
+          "tokens": 5876,
+          "seconds": 18.72,
+          "tokens_per_second": 313.89
+        },
+        {
+          "step": 3,
+          "loss": 0.0049,
+          "grad_norm": 0.4965,
+          "tokens": 5888,
+          "seconds": 18.93,
+          "tokens_per_second": 311.11
+        }
+      ]
+    }
+  }
+}

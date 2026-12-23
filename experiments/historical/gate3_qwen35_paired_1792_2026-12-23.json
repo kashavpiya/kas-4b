@@ -1,0 +1,6574 @@
+{
+  "run_date_utc": "2026-12-23",
+  "runtime_cleaned_up": true,
+  "cell1_seconds": 58,
+  "cell2_minutes": 42,
+  "caveat": "Screening pilot (245 exact-fit synthetic Gate 2 train examples x 2 epochs = 30 steps/arm, max_tokens=1792 including 68/69/77 retrieval boundaries) on Qwen3.5-4B NF4 r=16 q_proj/v_proj. locked_eval remains sealed. Not a multi-seed or human-authored confirmatory claim.",
+  "results": {
+    "model_id": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "model_class": "Qwen3_5ForCausalLM",
+    "trainable_params": 1835008,
+    "layer_types": {
+      "linear_attention": 24,
+      "full_attention": 8
+    },
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "lora_r": 16,
+    "max_tokens": 1792,
+    "eval_limit": 2048,
+    "train_pool": 256,
+    "epochs": 2,
+    "load_seconds": 199.46,
+    "run_shas": {
+      "py": "3.13.18",
+      "train": "bf6b23ee50cdb1d4",
+      "dev": "976eec068aa555fd",
+      "cal": "43bd5f6f4fcda82b"
+    },
+    "base_eval": {
+      "arms": {
+        "once_raw": {
+          "n": 193,
+          "correct": 137,
+          "acc": 0.7098,
+          "nll": 1.0492,
+          "brier": 0.4372,
+          "mean_p_Lq": 0.6506,
+          "mean_p_Lp": 0.0808,
+          "argmax_Lp": 8,
+          "by_skill": {
+            "arithmetic_symbolic": {
+              "correct": 9,
+              "n": 25,
+              "acc": 0.36
+            },
+            "code_execution": {
+              "correct": 6,
+              "n": 25,
+              "acc": 0.24
+            },
+            "policy_entailment": {
+              "correct": 18,
+              "n": 25,
+              "acc": 0.72
+            },
+            "rare_positive": {
+              "correct": 21,
+              "n": 25,
+              "acc": 0.84
+            },
+            "retrieval_catalog": {
+              "correct": 42,
+              "n": 43,
+              "acc": 0.9767
+            },
+            "state_workflow": {
+              "correct": 18,
+              "n": 25,
+              "acc": 0.72
+            },
+            "tool_selection": {
+              "correct": 23,
+              "n": 25,
+              "acc": 0.92
+            }
+          },
+          "retrieval_le68": {
+            "correct": 25,
+            "n": 25
+          },
+          "retrieval_ge69": {
+            "correct": 17,
+            "n": 18
+          },
+          "rare_positive": {
+            "tp": 2,
+            "fp": 2,
+            "fn": 2,
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5
+          }
+        },
+        "exact_lastmap": {
+          "n": 187,
+          "correct": 141,
+          "acc": 0.754,
+          "nll": 0.9157,
+          "brier": 0.3848,
+          "mean_p_Lq": 0.6886,
+          "mean_p_Lp": 0.0671,
+          "argmax_Lp": 8,
+          "by_skill": {
+            "arithmetic_symbolic": {
+              "correct": 10,
+              "n": 25,
+              "acc": 0.4
+            },
+            "code_execution": {
+              "correct": 6,
+              "n": 25,
+              "acc": 0.24
+            },
+            "policy_entailment": {
+              "correct": 23,
+              "n": 25,
+              "acc": 0.92
+            },
+            "rare_positive": {
+              "correct": 23,
+              "n": 25,
+              "acc": 0.92
+            },
+            "retrieval_catalog": {
+              "correct": 37,
+              "n": 37,
+              "acc": 1.0
+            },
+            "state_workflow": {
+              "correct": 17,
+              "n": 25,
+              "acc": 0.68
+            },
+            "tool_selection": {
+              "correct": 25,
+              "n": 25,
+              "acc": 1.0
+            }
+          },
+          "retrieval_le68": {
+            "correct": 25,
+            "n": 25
+          },
+          "retrieval_ge69": {
+            "correct": 12,
+            "n": 12
+          },
+          "rare_positive": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6667
+          }
+        },
+        "rotated_lastmap": {
+          "n": 122,
+          "correct": 71,
+          "acc": 0.582,
+          "nll": 1.1483,
+          "brier": 0.5878,
+          "mean_p_Lq": 0.5723,
+          "mean_p_Lp": 0.2366,
+          "argmax_Lp": 31,
+          "by_skill": {
+            "arithmetic_symbolic": {
+              "correct": 5,
+              "n": 25,
+              "acc": 0.2
+            },
+            "code_execution": {
+              "correct": 8,
+              "n": 25,
+              "acc": 0.32
+            },
+            "policy_entailment": {
+              "correct": 8,
+              "n": 10,
+              "acc": 0.8
+            },
+            "retrieval_catalog": {
+              "correct": 32,
+              "n": 37,
+              "acc": 0.8649
+            },
+            "tool_selection": {
+              "correct": 18,
+              "n": 25,
+              "acc": 0.72
+            }
+          },
+          "retrieval_le68": {
+            "correct": 20,
+            "n": 25
+          },
+          "retrieval_ge69": {
+            "correct": 12,
+            "n": 12
+          },
+          "rare_positive": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "keep_letters_lastmap": {
+          "n": 122,
+          "correct": 91,
+          "acc": 0.7459,
+          "nll": 0.663,
+          "brier": 0.3441,
+          "mean_p_Lq": 0.742,
+          "mean_p_Lp": 0.0722,
+          "argmax_Lp": 9,
+          "by_skill": {
+            "arithmetic_symbolic": {
+              "correct": 13,
+              "n": 25,
+              "acc": 0.52
+            },
+            "code_execution": {
+              "correct": 7,
+              "n": 25,
+              "acc": 0.28
+            },
+            "policy_entailment": {
+              "correct": 9,
+              "n": 10,
+              "acc": 0.9
+            },
+            "retrieval_catalog": {
+              "correct": 37,
+              "n": 37,
+              "acc": 1.0
+            },
+            "tool_selection": {
+              "correct": 25,
+              "n": 25,
+              "acc": 1.0
+            }
+          },
+          "retrieval_le68": {
+            "correct": 25,
+            "n": 25
+          },
+          "retrieval_ge69": {
+            "correct": 12,
+            "n": 12
+          },
+          "rare_positive": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "paired": {
+        "rotated_lastmap_vs_exact_lastmap": {
+          "n": 122,
+          "fixes": 5,
+          "harms": 21,
+          "net": -16
+        },
+        "keep_letters_lastmap_vs_exact_lastmap": {
+          "n": 122,
+          "fixes": 11,
+          "harms": 7,
+          "net": 4
+        },
+        "rotated_lastmap_vs_keep_letters_lastmap": {
+          "n": 122,
+          "fixes": 8,
+          "harms": 28,
+          "net": -20
+        },
+        "exact_lastmap_vs_once_raw": {
+          "n": 187,
+          "fixes": 13,
+          "harms": 3,
+          "net": 10
+        }
+      },
+      "matched_n": 122,
+      "matched_acc": {
+        "once_raw": 0.6393,
+        "exact_lastmap": 0.7131,
+        "rotated_lastmap": 0.582,
+        "keep_letters_lastmap": 0.7459
+      },
+      "cal_temp": {
+        "temperature": 2.426,
+        "nll_before": 1.0846,
+        "nll_after": 0.8196,
+        "n": 90
+      },
+      "eval_seconds": 382.07,
+      "skipped": {
+        "once_raw": 6,
+        "exact_lastmap": 12,
+        "rotated_lastmap": 12,
+        "keep_letters_lastmap": 12
+      },
+      "per_item": [
+        {
+          "id": "dev-arith-div_ceil_batches-8-0",
+          "sk": "arithmetic_symbolic",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 0,
+          "pq_r": 0.1651,
+          "pp_r": 0.7398,
+          "k": 1
+        },
+        {
+          "id": "dev-arith-weighted_sum-45-0",
+          "sk": "arithmetic_symbolic",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.083,
+          "pp_r": 0.0843,
+          "k": 0
+        },
+        {
+          "id": "dev-arith-weighted_sum-39-0",
+          "sk": "arithmetic_symbolic",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.1639,
+          "pp_r": 0.5209,
+          "k": 1
+        },
+        {
+          "id": "dev-arith-two_step_discount-43-0",
+          "sk": "arithmetic_symbolic",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.1885,
+          "pp_r": 0.5715,
+          "k": 0
+        },
+        {
+          "id": "dev-arith-weighted_sum-33-0",
+          "sk": "arithmetic_symbolic",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.0907,
+          "pp_r": 0.3423,
+          "k": 1
+        },
+        {
+          "id": "dev-arith-div_ceil_batches-44-0",
+          "sk": "arithmetic_symbolic",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.0581,
+          "pp_r": 0.8409,
+          "k": 1
+        },
+        {
+          "id": "dev-arith-weighted_sum-15-0",
+          "sk": "arithmetic_symbolic",
+          "n": 4,
+          "o": 0,
+          "e": 1,
+          "r": 0,
+          "pq_r": 0.0221,
+          "pp_r": 0.0582,
+          "k": 0
+        },
+        {
+          "id": "dev-arith-two_step_discount-13-0",
+          "sk": "arithmetic_symbolic",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.0145,
+          "pp_r": 0.9576,
+          "k": 1
+        },
+        {
+          "id": "dev-arith-two_step_discount-7-0",
+          "sk": "arithmetic_symbolic",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 1,
+          "pq_r": 0.4776,
+          "pp_r": 0.415,
+          "k": 0
+        },
+        {
+          "id": "dev-arith-weighted_sum-18-0",
+          "sk": "arithmetic_symbolic",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.0329,
+          "pp_r": 0.0096,
+          "k": 1
+        },
+        {
+          "id": "dev-arith-weighted_sum-30-0",
+          "sk": "arithmetic_symbolic",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.1339,
+          "pp_r": 0.0264,
+          "k": 1
+        },
+        {
+          "id": "dev-arith-div_ceil_batches-38-0",
+          "sk": "arithmetic_symbolic",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 0,
+          "pq_r": 0.2673,
+          "pp_r": 0.6215,
+          "k": 1
+        },
+        {
+          "id": "dev-arith-two_step_discount-1-0",
+          "sk": "arithmetic_symbolic",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.0345,
+          "pp_r": 0.0952,
+          "k": 0
+        },
+        {
+          "id": "dev-arith-div_ceil_batches-41-0",
+          "sk": "arithmetic_symbolic",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.0194,
+          "pp_r": 0.6241,
+          "k": 1
+        },
+        {
+          "id": "dev-arith-two_step_discount-37-0",
+          "sk": "arithmetic_symbolic",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.8324,
+          "pp_r": 0.1075,
+          "k": 1
+        },
+        {
+          "id": "dev-arith-weighted_sum-42-0",
+          "sk": "arithmetic_symbolic",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.1231,
+          "pp_r": 0.0288,
+          "k": 0
+        },
+        {
+          "id": "dev-arith-div_ceil_batches-14-0",
+          "sk": "arithmetic_symbolic",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.0604,
+          "pp_r": 0.8609,
+          "k": 1
+        },
+        {
+          "id": "dev-arith-div_ceil_batches-26-0",
+          "sk": "arithmetic_symbolic",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.7517,
+          "pp_r": 0.0028,
+          "k": 0
+        },
+        {
+          "id": "dev-arith-div_ceil_batches-5-0",
+          "sk": "arithmetic_symbolic",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 0,
+          "pq_r": 0.3005,
+          "pp_r": 0.0218,
+          "k": 0
+        },
+        {
+          "id": "dev-arith-div_ceil_batches-23-0",
+          "sk": "arithmetic_symbolic",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 0,
+          "pq_r": 0.064,
+          "pp_r": 0.0975,
+          "k": 0
+        },
+        {
+          "id": "dev-arith-weighted_sum-24-0",
+          "sk": "arithmetic_symbolic",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.1632,
+          "pp_r": 0.04,
+          "k": 0
+        },
+        {
+          "id": "dev-arith-weighted_sum-3-0",
+          "sk": "arithmetic_symbolic",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.6477,
+          "pp_r": 0.3308,
+          "k": 1
+        },
+        {
+          "id": "dev-arith-two_step_discount-28-0",
+          "sk": "arithmetic_symbolic",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.8805,
+          "pp_r": 0.0301,
+          "k": 0
+        },
+        {
+          "id": "dev-arith-div_ceil_batches-35-0",
+          "sk": "arithmetic_symbolic",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.0116,
+          "pp_r": 0.1138,
+          "k": 0
+        },
+        {
+          "id": "dev-arith-div_ceil_batches-47-0",
+          "sk": "arithmetic_symbolic",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 0,
+          "pq_r": 0.3663,
+          "pp_r": 0.5166,
+          "k": 1
+        },
+        {
+          "id": "dev-code-branch_clamp-19-0",
+          "sk": "code_execution",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.2297,
+          "pp_r": 0.1904,
+          "k": 0
+        },
+        {
+          "id": "dev-code-loop_branch-36-0",
+          "sk": "code_execution",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.4531,
+          "pp_r": 0.3529,
+          "k": 1
+        },
+        {
+          "id": "dev-code-branch_clamp-28-0",
+          "sk": "code_execution",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 1,
+          "pq_r": 0.3576,
+          "pp_r": 0.2829,
+          "k": 0
+        },
+        {
+          "id": "dev-code-list_comp-26-0",
+          "sk": "code_execution",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.1403,
+          "pp_r": 0.0339,
+          "k": 0
+        },
+        {
+          "id": "dev-code-list_comp-20-0",
+          "sk": "code_execution",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.0136,
+          "pp_r": 0.125,
+          "k": 0
+        },
+        {
+          "id": "dev-code-list_comp-14-0",
+          "sk": "code_execution",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.0439,
+          "pp_r": 0.6558,
+          "k": 0
+        },
+        {
+          "id": "dev-code-branch_clamp-1-0",
+          "sk": "code_execution",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 1,
+          "pq_r": 0.8353,
+          "pp_r": 0.0203,
+          "k": 0
+        },
+        {
+          "id": "dev-code-loop_branch-27-0",
+          "sk": "code_execution",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.1051,
+          "pp_r": 0.5172,
+          "k": 0
+        },
+        {
+          "id": "dev-code-loop_branch-3-0",
+          "sk": "code_execution",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.0431,
+          "pp_r": 0.3336,
+          "k": 0
+        },
+        {
+          "id": "dev-code-loop_branch-21-0",
+          "sk": "code_execution",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.641,
+          "pp_r": 0.2017,
+          "k": 1
+        },
+        {
+          "id": "dev-code-list_comp-8-0",
+          "sk": "code_execution",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.0128,
+          "pp_r": 0.7331,
+          "k": 0
+        },
+        {
+          "id": "dev-code-branch_clamp-22-0",
+          "sk": "code_execution",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.1811,
+          "pp_r": 0.0163,
+          "k": 0
+        },
+        {
+          "id": "dev-code-list_comp-29-0",
+          "sk": "code_execution",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 0,
+          "pq_r": 0.3374,
+          "pp_r": 0.5065,
+          "k": 1
+        },
+        {
+          "id": "dev-code-branch_clamp-46-0",
+          "sk": "code_execution",
+          "n": 4,
+          "o": 1,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.197,
+          "pp_r": 0.3797,
+          "k": 1
+        },
+        {
+          "id": "dev-code-list_comp-17-0",
+          "sk": "code_execution",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.0598,
+          "pp_r": 0.3604,
+          "k": 0
+        },
+        {
+          "id": "dev-code-list_comp-2-0",
+          "sk": "code_execution",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.0308,
+          "pp_r": 0.1541,
+          "k": 0
+        },
+        {
+          "id": "dev-code-list_comp-11-0",
+          "sk": "code_execution",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.0671,
+          "pp_r": 0.3986,
+          "k": 0
+        },
+        {
+          "id": "dev-code-branch_clamp-13-0",
+          "sk": "code_execution",
+          "n": 4,
+          "o": 0,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.4046,
+          "pp_r": 0.0079,
+          "k": 0
+        },
+        {
+          "id": "dev-code-loop_branch-0-0",
+          "sk": "code_execution",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.5218,
+          "pp_r": 0.0141,
+          "k": 1
+        },
+        {
+          "id": "dev-code-loop_branch-42-0",
+          "sk": "code_execution",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.161,
+          "pp_r": 0.0289,
+          "k": 0
+        },
+        {
+          "id": "dev-code-loop_branch-6-0",
+          "sk": "code_execution",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.1587,
+          "pp_r": 0.0532,
+          "k": 0
+        },
+        {
+          "id": "dev-code-branch_clamp-31-0",
+          "sk": "code_execution",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.0053,
+          "pp_r": 0.699,
+          "k": 0
+        },
+        {
+          "id": "dev-code-list_comp-35-0",
+          "sk": "code_execution",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.4475,
+          "pp_r": 0.2981,
+          "k": 1
+        },
+        {
+          "id": "dev-code-loop_branch-24-0",
+          "sk": "code_execution",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 1,
+          "pq_r": 0.6532,
+          "pp_r": 0.0099,
+          "k": 0
+        },
+        {
+          "id": "dev-code-loop_branch-33-0",
+          "sk": "code_execution",
+          "n": 4,
+          "o": 0,
+          "e": 0,
+          "r": 0,
+          "pq_r": 0.0352,
+          "pp_r": 0.8799,
+          "k": 1
+        },
+        {
+          "id": "dev-pol-customs-68-0",
+          "sk": "policy_entailment",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-pol-customs-32-0",
+          "sk": "policy_entailment",
+          "n": 2,
+          "o": 0,
+          "e": 0
+        },
+        {
+          "id": "dev-pol-permit-27-0",
+          "sk": "policy_entailment",
+          "n": 5,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9477,
+          "pp_r": 0.0324,
+          "k": 0
+        },
+        {
+          "id": "dev-pol-permit-51-0",
+          "sk": "policy_entailment",
+          "n": 5,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.8784,
+          "pp_r": 0.1134,
+          "k": 1
+        },
+        {
+          "id": "dev-pol-permit-17-0",
+          "sk": "policy_entailment",
+          "n": 5,
+          "o": 0,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9897,
+          "pp_r": 0.0007,
+          "k": 1
+        },
+        {
+          "id": "dev-pol-permit-33-0",
+          "sk": "policy_entailment",
+          "n": 5,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9979,
+          "pp_r": 0.0016,
+          "k": 1
+        },
+        {
+          "id": "dev-pol-permit-39-0",
+          "sk": "policy_entailment",
+          "n": 5,
+          "o": 0,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.7358,
+          "pp_r": 0.2427,
+          "k": 1
+        },
+        {
+          "id": "dev-pol-customs-62-0",
+          "sk": "policy_entailment",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-pol-permit-31-0",
+          "sk": "policy_entailment",
+          "n": 5,
+          "o": 0,
+          "e": 1,
+          "r": 0,
+          "pq_r": 0.1202,
+          "pp_r": 0.6808,
+          "k": 1
+        },
+        {
+          "id": "dev-pol-customs-66-0",
+          "sk": "policy_entailment",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-pol-customs-72-0",
+          "sk": "policy_entailment",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-pol-permit-79-0",
+          "sk": "policy_entailment",
+          "n": 5,
+          "o": 0,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.8612,
+          "pp_r": 0.0568,
+          "k": 1
+        },
+        {
+          "id": "dev-pol-customs-38-0",
+          "sk": "policy_entailment",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-pol-customs-26-0",
+          "sk": "policy_entailment",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-pol-customs-52-0",
+          "sk": "policy_entailment",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-pol-permit-73-0",
+          "sk": "policy_entailment",
+          "n": 5,
+          "o": 0,
+          "e": 1,
+          "r": 0,
+          "pq_r": 0.1699,
+          "pp_r": 0.8232,
+          "k": 1
+        },
+        {
+          "id": "dev-pol-permit-11-0",
+          "sk": "policy_entailment",
+          "n": 5,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9123,
+          "pp_r": 0.081,
+          "k": 1
+        },
+        {
+          "id": "dev-pol-customs-6-0",
+          "sk": "policy_entailment",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-pol-permit-41-0",
+          "sk": "policy_entailment",
+          "n": 5,
+          "o": 0,
+          "e": 0,
+          "r": 1,
+          "pq_r": 0.98,
+          "pp_r": 0.0116,
+          "k": 1
+        },
+        {
+          "id": "dev-pol-customs-34-0",
+          "sk": "policy_entailment",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-pol-customs-30-0",
+          "sk": "policy_entailment",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-pol-customs-44-0",
+          "sk": "policy_entailment",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-pol-customs-40-0",
+          "sk": "policy_entailment",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-pol-customs-74-0",
+          "sk": "policy_entailment",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-pol-customs-78-0",
+          "sk": "policy_entailment",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-asp-0-0",
+          "sk": "rare_positive",
+          "n": 2,
+          "o": 0,
+          "e": 0
+        },
+        {
+          "id": "dev-asp-5-0",
+          "sk": "rare_positive",
+          "n": 2,
+          "o": 0,
+          "e": 0
+        },
+        {
+          "id": "dev-asp-28-0",
+          "sk": "rare_positive",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-asp-36-0",
+          "sk": "rare_positive",
+          "n": 2,
+          "o": 0,
+          "e": 1
+        },
+        {
+          "id": "dev-asp-3-0",
+          "sk": "rare_positive",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-asp-34-0",
+          "sk": "rare_positive",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-asp-39-0",
+          "sk": "rare_positive",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-asp-14-0",
+          "sk": "rare_positive",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-asp-33-0",
+          "sk": "rare_positive",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-asp-22-0",
+          "sk": "rare_positive",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-asp-8-0",
+          "sk": "rare_positive",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-asp-31-0",
+          "sk": "rare_positive",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-asp-32-0",
+          "sk": "rare_positive",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-asp-12-0",
+          "sk": "rare_positive",
+          "n": 2,
+          "o": 0,
+          "e": 1
+        },
+        {
+          "id": "dev-asp-23-0",
+          "sk": "rare_positive",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-asp-4-0",
+          "sk": "rare_positive",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-asp-7-0",
+          "sk": "rare_positive",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-asp-26-0",
+          "sk": "rare_positive",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-asp-11-0",
+          "sk": "rare_positive",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-asp-9-0",
+          "sk": "rare_positive",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-asp-13-0",
+          "sk": "rare_positive",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-asp-6-0",
+          "sk": "rare_positive",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-asp-27-0",
+          "sk": "rare_positive",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-asp-37-0",
+          "sk": "rare_positive",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-asp-30-0",
+          "sk": "rare_positive",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-ret-255-55-0",
+          "sk": "retrieval_catalog",
+          "n": 255
+        },
+        {
+          "id": "dev-ret-128-6-0",
+          "sk": "retrieval_catalog",
+          "n": 128,
+          "o": 1
+        },
+        {
+          "id": "dev-ret-128-54-0",
+          "sk": "retrieval_catalog",
+          "n": 128,
+          "o": 1
+        },
+        {
+          "id": "dev-ret-68-43-0",
+          "sk": "retrieval_catalog",
+          "n": 68,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9832,
+          "pp_r": 0.0156,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-69-28-0",
+          "sk": "retrieval_catalog",
+          "n": 69,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9898,
+          "pp_r": 0.0069,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-16-2-0",
+          "sk": "retrieval_catalog",
+          "n": 16,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.997,
+          "pp_r": 0.0029,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-68-51-0",
+          "sk": "retrieval_catalog",
+          "n": 68,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9954,
+          "pp_r": 0.0,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-77-53-0",
+          "sk": "retrieval_catalog",
+          "n": 77,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.985,
+          "pp_r": 0.0,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-8-17-0",
+          "sk": "retrieval_catalog",
+          "n": 8,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9999,
+          "pp_r": 0.0001,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-128-14-0",
+          "sk": "retrieval_catalog",
+          "n": 128,
+          "o": 1
+        },
+        {
+          "id": "dev-ret-255-23-0",
+          "sk": "retrieval_catalog",
+          "n": 255
+        },
+        {
+          "id": "dev-ret-69-44-0",
+          "sk": "retrieval_catalog",
+          "n": 69,
+          "o": 0,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9113,
+          "pp_r": 0.0012,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-68-3-0",
+          "sk": "retrieval_catalog",
+          "n": 68,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9998,
+          "pp_r": 0.0,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-4-16-0",
+          "sk": "retrieval_catalog",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 0,
+          "pq_r": 0.0024,
+          "pp_r": 0.9973,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-8-49-0",
+          "sk": "retrieval_catalog",
+          "n": 8,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9994,
+          "pp_r": 0.0004,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-4-32-0",
+          "sk": "retrieval_catalog",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 0,
+          "pq_r": 0.0421,
+          "pp_r": 0.9576,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-8-33-0",
+          "sk": "retrieval_catalog",
+          "n": 8,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9829,
+          "pp_r": 0.0169,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-68-35-0",
+          "sk": "retrieval_catalog",
+          "n": 68,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9883,
+          "pp_r": 0.001,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-128-30-0",
+          "sk": "retrieval_catalog",
+          "n": 128,
+          "o": 1
+        },
+        {
+          "id": "dev-ret-4-8-0",
+          "sk": "retrieval_catalog",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 0,
+          "pq_r": 0.2146,
+          "pp_r": 0.7849,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-4-0-0",
+          "sk": "retrieval_catalog",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 0,
+          "pq_r": 0.0293,
+          "pp_r": 0.9706,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-16-18-0",
+          "sk": "retrieval_catalog",
+          "n": 16,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9976,
+          "pp_r": 0.0021,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-255-15-0",
+          "sk": "retrieval_catalog",
+          "n": 255
+        },
+        {
+          "id": "dev-ret-77-37-0",
+          "sk": "retrieval_catalog",
+          "n": 77,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9996,
+          "pp_r": 0.0,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-16-50-0",
+          "sk": "retrieval_catalog",
+          "n": 16,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9989,
+          "pp_r": 0.001,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-8-41-0",
+          "sk": "retrieval_catalog",
+          "n": 8,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9994,
+          "pp_r": 0.0005,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-8-1-0",
+          "sk": "retrieval_catalog",
+          "n": 8,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.8757,
+          "pp_r": 0.1242,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-77-29-0",
+          "sk": "retrieval_catalog",
+          "n": 77,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9963,
+          "pp_r": 0.0001,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-128-22-0",
+          "sk": "retrieval_catalog",
+          "n": 128,
+          "o": 1
+        },
+        {
+          "id": "dev-ret-255-47-0",
+          "sk": "retrieval_catalog",
+          "n": 255
+        },
+        {
+          "id": "dev-ret-69-52-0",
+          "sk": "retrieval_catalog",
+          "n": 69,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9929,
+          "pp_r": 0.0001,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-69-12-0",
+          "sk": "retrieval_catalog",
+          "n": 69,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9856,
+          "pp_r": 0.012,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-77-13-0",
+          "sk": "retrieval_catalog",
+          "n": 77,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9935,
+          "pp_r": 0.0016,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-69-20-0",
+          "sk": "retrieval_catalog",
+          "n": 69,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9979,
+          "pp_r": 0.0007,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-77-5-0",
+          "sk": "retrieval_catalog",
+          "n": 77,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9482,
+          "pp_r": 0.051,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-68-11-0",
+          "sk": "retrieval_catalog",
+          "n": 68,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9144,
+          "pp_r": 0.0851,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-16-34-0",
+          "sk": "retrieval_catalog",
+          "n": 16,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9212,
+          "pp_r": 0.078,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-77-21-0",
+          "sk": "retrieval_catalog",
+          "n": 77,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9883,
+          "pp_r": 0.0012,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-69-4-0",
+          "sk": "retrieval_catalog",
+          "n": 69,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9998,
+          "pp_r": 0.0,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-68-19-0",
+          "sk": "retrieval_catalog",
+          "n": 68,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9992,
+          "pp_r": 0.0004,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-68-27-0",
+          "sk": "retrieval_catalog",
+          "n": 68,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9946,
+          "pp_r": 0.0,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-16-10-0",
+          "sk": "retrieval_catalog",
+          "n": 16,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.991,
+          "pp_r": 0.0088,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-8-9-0",
+          "sk": "retrieval_catalog",
+          "n": 8,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9904,
+          "pp_r": 0.0093,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-255-39-0",
+          "sk": "retrieval_catalog",
+          "n": 255
+        },
+        {
+          "id": "dev-ret-4-48-0",
+          "sk": "retrieval_catalog",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 0,
+          "pq_r": 0.3006,
+          "pp_r": 0.6988,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-8-25-0",
+          "sk": "retrieval_catalog",
+          "n": 8,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9945,
+          "pp_r": 0.0054,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-128-38-0",
+          "sk": "retrieval_catalog",
+          "n": 128,
+          "o": 1
+        },
+        {
+          "id": "dev-ret-16-42-0",
+          "sk": "retrieval_catalog",
+          "n": 16,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9973,
+          "pp_r": 0.0026,
+          "k": 1
+        },
+        {
+          "id": "dev-ret-255-7-0",
+          "sk": "retrieval_catalog",
+          "n": 255
+        },
+        {
+          "id": "dev-wf-foundry-24-stage",
+          "sk": "state_workflow",
+          "n": 4,
+          "o": 0,
+          "e": 0
+        },
+        {
+          "id": "dev-wf-foundry-27-stage",
+          "sk": "state_workflow",
+          "n": 4,
+          "o": 0,
+          "e": 0
+        },
+        {
+          "id": "dev-wf-foundry-25-stage",
+          "sk": "state_workflow",
+          "n": 4,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-wf-foundry-8-rej",
+          "sk": "state_workflow",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-wf-foundry-17-rej",
+          "sk": "state_workflow",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-wf-foundry-22-stage",
+          "sk": "state_workflow",
+          "n": 4,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-wf-foundry-3-rej",
+          "sk": "state_workflow",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-wf-foundry-30-stage",
+          "sk": "state_workflow",
+          "n": 4,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-wf-foundry-20-rej",
+          "sk": "state_workflow",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-wf-foundry-23-stage",
+          "sk": "state_workflow",
+          "n": 4,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-wf-foundry-29-rej",
+          "sk": "state_workflow",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-wf-foundry-13-stage",
+          "sk": "state_workflow",
+          "n": 4,
+          "o": 1,
+          "e": 0
+        },
+        {
+          "id": "dev-wf-foundry-31-stage",
+          "sk": "state_workflow",
+          "n": 4,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-wf-foundry-7-rej",
+          "sk": "state_workflow",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-wf-foundry-25-rej",
+          "sk": "state_workflow",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-wf-foundry-17-stage",
+          "sk": "state_workflow",
+          "n": 4,
+          "o": 0,
+          "e": 1
+        },
+        {
+          "id": "dev-wf-foundry-11-stage",
+          "sk": "state_workflow",
+          "n": 4,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-wf-foundry-29-stage",
+          "sk": "state_workflow",
+          "n": 4,
+          "o": 0,
+          "e": 0
+        },
+        {
+          "id": "dev-wf-foundry-5-stage",
+          "sk": "state_workflow",
+          "n": 4,
+          "o": 0,
+          "e": 0
+        },
+        {
+          "id": "dev-wf-foundry-4-stage",
+          "sk": "state_workflow",
+          "n": 4,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-wf-foundry-10-rej",
+          "sk": "state_workflow",
+          "n": 2,
+          "o": 0,
+          "e": 0
+        },
+        {
+          "id": "dev-wf-foundry-6-stage",
+          "sk": "state_workflow",
+          "n": 4,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-wf-foundry-10-stage",
+          "sk": "state_workflow",
+          "n": 4,
+          "o": 1,
+          "e": 0
+        },
+        {
+          "id": "dev-wf-foundry-2-rej",
+          "sk": "state_workflow",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-wf-foundry-19-rej",
+          "sk": "state_workflow",
+          "n": 2,
+          "o": 1,
+          "e": 1
+        },
+        {
+          "id": "dev-tool-shipment-28-0",
+          "sk": "tool_selection",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9904,
+          "pp_r": 0.0096,
+          "k": 1
+        },
+        {
+          "id": "dev-tool-booking-27-0",
+          "sk": "tool_selection",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 0,
+          "pq_r": 0.0508,
+          "pp_r": 0.872,
+          "k": 1
+        },
+        {
+          "id": "dev-tool-shipment-52-0",
+          "sk": "tool_selection",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 0,
+          "pq_r": 0.4186,
+          "pp_r": 0.5812,
+          "k": 1
+        },
+        {
+          "id": "dev-tool-booking-35-0",
+          "sk": "tool_selection",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9827,
+          "pp_r": 0.0172,
+          "k": 1
+        },
+        {
+          "id": "dev-tool-booking-45-0",
+          "sk": "tool_selection",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.8396,
+          "pp_r": 0.1602,
+          "k": 1
+        },
+        {
+          "id": "dev-tool-booking-33-0",
+          "sk": "tool_selection",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9773,
+          "pp_r": 0.0226,
+          "k": 1
+        },
+        {
+          "id": "dev-tool-booking-31-0",
+          "sk": "tool_selection",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9457,
+          "pp_r": 0.0416,
+          "k": 1
+        },
+        {
+          "id": "dev-tool-booking-55-0",
+          "sk": "tool_selection",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.6334,
+          "pp_r": 0.3666,
+          "k": 1
+        },
+        {
+          "id": "dev-tool-booking-13-0",
+          "sk": "tool_selection",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9992,
+          "pp_r": 0.0008,
+          "k": 1
+        },
+        {
+          "id": "dev-tool-shipment-20-0",
+          "sk": "tool_selection",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9667,
+          "pp_r": 0.0331,
+          "k": 1
+        },
+        {
+          "id": "dev-tool-shipment-30-0",
+          "sk": "tool_selection",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9751,
+          "pp_r": 0.0248,
+          "k": 1
+        },
+        {
+          "id": "dev-tool-shipment-40-0",
+          "sk": "tool_selection",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9947,
+          "pp_r": 0.0032,
+          "k": 1
+        },
+        {
+          "id": "dev-tool-booking-15-0",
+          "sk": "tool_selection",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9441,
+          "pp_r": 0.0558,
+          "k": 1
+        },
+        {
+          "id": "dev-tool-booking-47-0",
+          "sk": "tool_selection",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 0,
+          "pq_r": 0.4513,
+          "pp_r": 0.5444,
+          "k": 1
+        },
+        {
+          "id": "dev-tool-shipment-10-0",
+          "sk": "tool_selection",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 0,
+          "pq_r": 0.3485,
+          "pp_r": 0.6511,
+          "k": 1
+        },
+        {
+          "id": "dev-tool-shipment-50-0",
+          "sk": "tool_selection",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9944,
+          "pp_r": 0.0054,
+          "k": 1
+        },
+        {
+          "id": "dev-tool-shipment-0-0",
+          "sk": "tool_selection",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9776,
+          "pp_r": 0.0213,
+          "k": 1
+        },
+        {
+          "id": "dev-tool-shipment-54-0",
+          "sk": "tool_selection",
+          "n": 4,
+          "o": 0,
+          "e": 1,
+          "r": 0,
+          "pq_r": 0.0785,
+          "pp_r": 0.8705,
+          "k": 1
+        },
+        {
+          "id": "dev-tool-booking-59-0",
+          "sk": "tool_selection",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.7208,
+          "pp_r": 0.2736,
+          "k": 1
+        },
+        {
+          "id": "dev-tool-booking-21-0",
+          "sk": "tool_selection",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9881,
+          "pp_r": 0.0119,
+          "k": 1
+        },
+        {
+          "id": "dev-tool-shipment-60-0",
+          "sk": "tool_selection",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 0,
+          "pq_r": 0.0381,
+          "pp_r": 0.9531,
+          "k": 1
+        },
+        {
+          "id": "dev-tool-booking-61-0",
+          "sk": "tool_selection",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.78,
+          "pp_r": 0.22,
+          "k": 1
+        },
+        {
+          "id": "dev-tool-booking-41-0",
+          "sk": "tool_selection",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9578,
+          "pp_r": 0.0421,
+          "k": 1
+        },
+        {
+          "id": "dev-tool-shipment-14-0",
+          "sk": "tool_selection",
+          "n": 4,
+          "o": 0,
+          "e": 1,
+          "r": 0,
+          "pq_r": 0.1801,
+          "pp_r": 0.8072,
+          "k": 1
+        },
+        {
+          "id": "dev-tool-shipment-32-0",
+          "sk": "tool_selection",
+          "n": 4,
+          "o": 1,
+          "e": 1,
+          "r": 1,
+          "pq_r": 0.9122,
+          "pp_r": 0.0875,
+          "k": 1
+        }
+      ]
+    },
+    "exact_qq": {
+      "train": {
+        "mode": "exact_qq",
+        "fit_rows": 245,
+        "train_ret_le68": 16,
+        "train_ret_ge69": 9,
+        "epochs": 2,
+        "steps": 30,
+        "tokens": 211468,
+        "pq_exposures": 0,
+        "overflow_steps": 0,
+        "seconds": 835.48,
+        "tok_per_s": 253.11,
+        "peak_alloc_GiB": 5.862,
+        "first_loss": 0.6202,
+        "last_loss": 0.3305,
+        "losses": [
+          0.6202,
+          0.5173,
+          0.7343,
+          1.7808,
+          0.6177,
+          0.2712,
+          0.2858,
+          0.1936,
+          0.5302,
+          0.3933,
+          0.5025,
+          0.4479,
+          0.3965,
+          0.1561,
+          0.6653,
+          0.2218,
+          0.5109,
+          0.3942,
+          0.2742,
+          0.1563,
+          0.4683,
+          0.3765,
+          0.4177,
+          0.2662,
+          0.2415,
+          0.5264,
+          0.3166,
+          0.2834,
+          0.2716,
+          0.3305
+        ]
+      },
+      "eval": {
+        "arms": {
+          "once_raw": {
+            "n": 193,
+            "correct": 149,
+            "acc": 0.772,
+            "nll": 0.6005,
+            "brier": 0.3227,
+            "mean_p_Lq": 0.6636,
+            "mean_p_Lp": 0.0814,
+            "argmax_Lp": 7,
+            "by_skill": {
+              "arithmetic_symbolic": {
+                "correct": 10,
+                "n": 25,
+                "acc": 0.4
+              },
+              "code_execution": {
+                "correct": 9,
+                "n": 25,
+                "acc": 0.36
+              },
+              "policy_entailment": {
+                "correct": 19,
+                "n": 25,
+                "acc": 0.76
+              },
+              "rare_positive": {
+                "correct": 23,
+                "n": 25,
+                "acc": 0.92
+              },
+              "retrieval_catalog": {
+                "correct": 43,
+                "n": 43,
+                "acc": 1.0
+              },
+              "state_workflow": {
+                "correct": 21,
+                "n": 25,
+                "acc": 0.84
+              },
+              "tool_selection": {
+                "correct": 24,
+                "n": 25,
+                "acc": 0.96
+              }
+            },
+            "retrieval_le68": {
+              "correct": 25,
+              "n": 25
+            },
+            "retrieval_ge69": {
+              "correct": 18,
+              "n": 18
+            },
+            "rare_positive": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6667
+            }
+          },
+          "exact_lastmap": {
+            "n": 187,
+            "correct": 142,
+            "acc": 0.7594,
+            "nll": 0.4669,
+            "brier": 0.265,
+            "mean_p_Lq": 0.6992,
+            "mean_p_Lp": 0.0812,
+            "argmax_Lp": 6,
+            "by_skill": {
+              "arithmetic_symbolic": {
+                "correct": 9,
+                "n": 25,
+                "acc": 0.36
+              },
+              "code_execution": {
+                "correct": 6,
+                "n": 25,
+                "acc": 0.24
+              },
+              "policy_entailment": {
+                "correct": 24,
+                "n": 25,
+                "acc": 0.96
+              },
+              "rare_positive": {
+                "correct": 23,
+                "n": 25,
+                "acc": 0.92
+              },
+              "retrieval_catalog": {
+                "correct": 37,
+                "n": 37,
+                "acc": 1.0
+              },
+              "state_workflow": {
+                "correct": 18,
+                "n": 25,
+                "acc": 0.72
+              },
+              "tool_selection": {
+                "correct": 25,
+                "n": 25,
+                "acc": 1.0
+              }
+            },
+            "retrieval_le68": {
+              "correct": 25,
+              "n": 25
+            },
+            "retrieval_ge69": {
+              "correct": 12,
+              "n": 12
+            },
+            "rare_positive": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6667
+            }
+          },
+          "rotated_lastmap": {
+            "n": 122,
+            "correct": 77,
+            "acc": 0.6311,
+            "nll": 0.7333,
+            "brier": 0.4125,
+            "mean_p_Lq": 0.6015,
+            "mean_p_Lp": 0.2052,
+            "argmax_Lp": 25,
+            "by_skill": {
+              "arithmetic_symbolic": {
+                "correct": 11,
+                "n": 25,
+                "acc": 0.44
+              },
+              "code_execution": {
+                "correct": 5,
+                "n": 25,
+                "acc": 0.2
+              },
+              "policy_entailment": {
+                "correct": 8,
+                "n": 10,
+                "acc": 0.8
+              },
+              "retrieval_catalog": {
+                "correct": 34,
+                "n": 37,
+                "acc": 0.9189
+              },
+              "tool_selection": {
+                "correct": 19,
+                "n": 25,
+                "acc": 0.76
+              }
+            },
+            "retrieval_le68": {
+              "correct": 22,
+              "n": 25
+            },
+            "retrieval_ge69": {
+              "correct": 12,
+              "n": 12
+            },
+            "rare_positive": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "keep_letters_lastmap": {
+            "n": 122,
+            "correct": 96,
+            "acc": 0.7869,
+            "nll": 0.5112,
+            "brier": 0.2782,
+            "mean_p_Lq": 0.7255,
+            "mean_p_Lp": 0.0858,
+            "argmax_Lp": 7,
+            "by_skill": {
+              "arithmetic_symbolic": {
+                "correct": 15,
+                "n": 25,
+                "acc": 0.6
+              },
+              "code_execution": {
+                "correct": 10,
+                "n": 25,
+                "acc": 0.4
+              },
+              "policy_entailment": {
+                "correct": 9,
+                "n": 10,
+                "acc": 0.9
+              },
+              "retrieval_catalog": {
+                "correct": 37,
+                "n": 37,
+                "acc": 1.0
+              },
+              "tool_selection": {
+                "correct": 25,
+                "n": 25,
+                "acc": 1.0
+              }
+            },
+            "retrieval_le68": {
+              "correct": 25,
+              "n": 25
+            },
+            "retrieval_ge69": {
+              "correct": 12,
+              "n": 12
+            },
+            "rare_positive": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          }
+        },
+        "paired": {
+          "rotated_lastmap_vs_exact_lastmap": {
+            "n": 122,
+            "fixes": 9,
+            "harms": 18,
+            "net": -9
+          },
+          "keep_letters_lastmap_vs_exact_lastmap": {
+            "n": 122,
+            "fixes": 19,
+            "harms": 9,
+            "net": 10
+          },
+          "rotated_lastmap_vs_keep_letters_lastmap": {
+            "n": 122,
+            "fixes": 8,
+            "harms": 27,
+            "net": -19
+          },
+          "exact_lastmap_vs_once_raw": {
+            "n": 187,
+            "fixes": 9,
+            "harms": 10,
+            "net": -1
+          }
+        },
+        "matched_n": 122,
+        "matched_acc": {
+          "once_raw": 0.7049,
+          "exact_lastmap": 0.7049,
+          "rotated_lastmap": 0.6311,
+          "keep_letters_lastmap": 0.7869
+        },
+        "cal_temp": {
+          "temperature": 1.0836,
+          "nll_before": 0.6116,
+          "nll_after": 0.6103,
+          "n": 90
+        },
+        "eval_seconds": 254.38,
+        "skipped": {
+          "once_raw": 6,
+          "exact_lastmap": 12,
+          "rotated_lastmap": 12,
+          "keep_letters_lastmap": 12
+        },
+        "per_item": [
+          {
+            "id": "dev-arith-div_ceil_batches-8-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.1809,
+            "pp_r": 0.4141,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-weighted_sum-45-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.1491,
+            "pp_r": 0.1275,
+            "k": 0
+          },
+          {
+            "id": "dev-arith-weighted_sum-39-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 1,
+            "pq_r": 0.4671,
+            "pp_r": 0.25,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-two_step_discount-43-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 1,
+            "pq_r": 0.4582,
+            "pp_r": 0.2415,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-weighted_sum-33-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.4157,
+            "pp_r": 0.2902,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-div_ceil_batches-44-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.113,
+            "pp_r": 0.4682,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-weighted_sum-15-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.0643,
+            "pp_r": 0.2012,
+            "k": 0
+          },
+          {
+            "id": "dev-arith-two_step_discount-13-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.2758,
+            "pp_r": 0.5485,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-two_step_discount-7-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.166,
+            "pp_r": 0.6362,
+            "k": 0
+          },
+          {
+            "id": "dev-arith-weighted_sum-18-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 1,
+            "pq_r": 0.4701,
+            "pp_r": 0.0607,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-weighted_sum-30-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 1,
+            "e": 0,
+            "r": 1,
+            "pq_r": 0.447,
+            "pp_r": 0.1095,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-div_ceil_batches-38-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.1956,
+            "pp_r": 0.4619,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-two_step_discount-1-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.2772,
+            "pp_r": 0.1708,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-div_ceil_batches-41-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 1,
+            "pq_r": 0.425,
+            "pp_r": 0.3158,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-two_step_discount-37-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.4459,
+            "pp_r": 0.1719,
+            "k": 0
+          },
+          {
+            "id": "dev-arith-weighted_sum-42-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.2004,
+            "pp_r": 0.0365,
+            "k": 0
+          },
+          {
+            "id": "dev-arith-div_ceil_batches-14-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 1,
+            "pq_r": 0.5784,
+            "pp_r": 0.3145,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-div_ceil_batches-26-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.603,
+            "pp_r": 0.1325,
+            "k": 0
+          },
+          {
+            "id": "dev-arith-div_ceil_batches-5-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.1974,
+            "pp_r": 0.3011,
+            "k": 0
+          },
+          {
+            "id": "dev-arith-div_ceil_batches-23-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 1,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.12,
+            "pp_r": 0.1666,
+            "k": 0
+          },
+          {
+            "id": "dev-arith-weighted_sum-24-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.1744,
+            "pp_r": 0.0477,
+            "k": 0
+          },
+          {
+            "id": "dev-arith-weighted_sum-3-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.7056,
+            "pp_r": 0.2086,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-two_step_discount-28-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.4525,
+            "pp_r": 0.347,
+            "k": 0
+          },
+          {
+            "id": "dev-arith-div_ceil_batches-35-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.2613,
+            "pp_r": 0.156,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-div_ceil_batches-47-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.3319,
+            "pp_r": 0.4397,
+            "k": 1
+          },
+          {
+            "id": "dev-code-branch_clamp-19-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.2278,
+            "pp_r": 0.3473,
+            "k": 0
+          },
+          {
+            "id": "dev-code-loop_branch-36-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 1,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.2566,
+            "pp_r": 0.3793,
+            "k": 1
+          },
+          {
+            "id": "dev-code-branch_clamp-28-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.3564,
+            "pp_r": 0.2488,
+            "k": 0
+          },
+          {
+            "id": "dev-code-list_comp-26-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.1678,
+            "pp_r": 0.1993,
+            "k": 0
+          },
+          {
+            "id": "dev-code-list_comp-20-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.1318,
+            "pp_r": 0.2041,
+            "k": 0
+          },
+          {
+            "id": "dev-code-list_comp-14-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.091,
+            "pp_r": 0.2848,
+            "k": 0
+          },
+          {
+            "id": "dev-code-branch_clamp-1-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 1,
+            "e": 0,
+            "r": 1,
+            "pq_r": 0.3567,
+            "pp_r": 0.1088,
+            "k": 0
+          },
+          {
+            "id": "dev-code-loop_branch-27-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 1,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.3013,
+            "pp_r": 0.2071,
+            "k": 1
+          },
+          {
+            "id": "dev-code-loop_branch-3-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.1144,
+            "pp_r": 0.3635,
+            "k": 0
+          },
+          {
+            "id": "dev-code-loop_branch-21-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.3082,
+            "pp_r": 0.2806,
+            "k": 0
+          },
+          {
+            "id": "dev-code-list_comp-8-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.1398,
+            "pp_r": 0.4045,
+            "k": 1
+          },
+          {
+            "id": "dev-code-branch_clamp-22-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.2295,
+            "pp_r": 0.1732,
+            "k": 0
+          },
+          {
+            "id": "dev-code-list_comp-29-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.242,
+            "pp_r": 0.369,
+            "k": 1
+          },
+          {
+            "id": "dev-code-branch_clamp-46-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 1,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.1894,
+            "pp_r": 0.3484,
+            "k": 1
+          },
+          {
+            "id": "dev-code-list_comp-17-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.2354,
+            "pp_r": 0.2884,
+            "k": 0
+          },
+          {
+            "id": "dev-code-list_comp-2-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.2081,
+            "pp_r": 0.2113,
+            "k": 1
+          },
+          {
+            "id": "dev-code-list_comp-11-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.2511,
+            "pp_r": 0.2845,
+            "k": 1
+          },
+          {
+            "id": "dev-code-branch_clamp-13-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.4248,
+            "pp_r": 0.1256,
+            "k": 0
+          },
+          {
+            "id": "dev-code-loop_branch-0-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 1,
+            "e": 0,
+            "r": 1,
+            "pq_r": 0.4106,
+            "pp_r": 0.1292,
+            "k": 1
+          },
+          {
+            "id": "dev-code-loop_branch-42-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.3124,
+            "pp_r": 0.0923,
+            "k": 0
+          },
+          {
+            "id": "dev-code-loop_branch-6-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.2135,
+            "pp_r": 0.2345,
+            "k": 0
+          },
+          {
+            "id": "dev-code-branch_clamp-31-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.0831,
+            "pp_r": 0.3784,
+            "k": 0
+          },
+          {
+            "id": "dev-code-list_comp-35-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.2701,
+            "pp_r": 0.2459,
+            "k": 1
+          },
+          {
+            "id": "dev-code-loop_branch-24-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.3022,
+            "pp_r": 0.0509,
+            "k": 0
+          },
+          {
+            "id": "dev-code-loop_branch-33-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.2565,
+            "pp_r": 0.4718,
+            "k": 1
+          },
+          {
+            "id": "dev-pol-customs-68-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-customs-32-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 0,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-permit-27-0",
+            "sk": "policy_entailment",
+            "n": 5,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.6608,
+            "pp_r": 0.2932,
+            "k": 0
+          },
+          {
+            "id": "dev-pol-permit-51-0",
+            "sk": "policy_entailment",
+            "n": 5,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.5557,
+            "pp_r": 0.4328,
+            "k": 1
+          },
+          {
+            "id": "dev-pol-permit-17-0",
+            "sk": "policy_entailment",
+            "n": 5,
+            "o": 0,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9647,
+            "pp_r": 0.02,
+            "k": 1
+          },
+          {
+            "id": "dev-pol-permit-33-0",
+            "sk": "policy_entailment",
+            "n": 5,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9505,
+            "pp_r": 0.0488,
+            "k": 1
+          },
+          {
+            "id": "dev-pol-permit-39-0",
+            "sk": "policy_entailment",
+            "n": 5,
+            "o": 0,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.6212,
+            "pp_r": 0.3223,
+            "k": 1
+          },
+          {
+            "id": "dev-pol-customs-62-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-permit-31-0",
+            "sk": "policy_entailment",
+            "n": 5,
+            "o": 1,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.3681,
+            "pp_r": 0.511,
+            "k": 1
+          },
+          {
+            "id": "dev-pol-customs-66-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 0,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-customs-72-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-permit-79-0",
+            "sk": "policy_entailment",
+            "n": 5,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.6297,
+            "pp_r": 0.2928,
+            "k": 1
+          },
+          {
+            "id": "dev-pol-customs-38-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-customs-26-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-customs-52-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-permit-73-0",
+            "sk": "policy_entailment",
+            "n": 5,
+            "o": 0,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.4897,
+            "pp_r": 0.4974,
+            "k": 1
+          },
+          {
+            "id": "dev-pol-permit-11-0",
+            "sk": "policy_entailment",
+            "n": 5,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.7604,
+            "pp_r": 0.2283,
+            "k": 1
+          },
+          {
+            "id": "dev-pol-customs-6-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-permit-41-0",
+            "sk": "policy_entailment",
+            "n": 5,
+            "o": 0,
+            "e": 0,
+            "r": 1,
+            "pq_r": 0.872,
+            "pp_r": 0.0891,
+            "k": 1
+          },
+          {
+            "id": "dev-pol-customs-34-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-customs-30-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-customs-44-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-customs-40-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-customs-74-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-customs-78-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-0-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 0,
+            "e": 0
+          },
+          {
+            "id": "dev-asp-5-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 0,
+            "e": 0
+          },
+          {
+            "id": "dev-asp-28-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-36-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-3-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-34-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-39-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-14-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-33-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-22-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-8-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-31-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-32-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-12-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-23-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-4-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-7-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-26-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-11-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-9-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-13-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-6-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-27-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-37-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-30-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-ret-255-55-0",
+            "sk": "retrieval_catalog",
+            "n": 255
+          },
+          {
+            "id": "dev-ret-128-6-0",
+            "sk": "retrieval_catalog",
+            "n": 128,
+            "o": 1
+          },
+          {
+            "id": "dev-ret-128-54-0",
+            "sk": "retrieval_catalog",
+            "n": 128,
+            "o": 1
+          },
+          {
+            "id": "dev-ret-68-43-0",
+            "sk": "retrieval_catalog",
+            "n": 68,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9878,
+            "pp_r": 0.0085,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-69-28-0",
+            "sk": "retrieval_catalog",
+            "n": 69,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9884,
+            "pp_r": 0.0066,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-16-2-0",
+            "sk": "retrieval_catalog",
+            "n": 16,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9934,
+            "pp_r": 0.0057,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-68-51-0",
+            "sk": "retrieval_catalog",
+            "n": 68,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9923,
+            "pp_r": 0.0,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-77-53-0",
+            "sk": "retrieval_catalog",
+            "n": 77,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9773,
+            "pp_r": 0.0001,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-8-17-0",
+            "sk": "retrieval_catalog",
+            "n": 8,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9981,
+            "pp_r": 0.0016,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-128-14-0",
+            "sk": "retrieval_catalog",
+            "n": 128,
+            "o": 1
+          },
+          {
+            "id": "dev-ret-255-23-0",
+            "sk": "retrieval_catalog",
+            "n": 255
+          },
+          {
+            "id": "dev-ret-69-44-0",
+            "sk": "retrieval_catalog",
+            "n": 69,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.8809,
+            "pp_r": 0.0036,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-68-3-0",
+            "sk": "retrieval_catalog",
+            "n": 68,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9991,
+            "pp_r": 0.0001,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-4-16-0",
+            "sk": "retrieval_catalog",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.0627,
+            "pp_r": 0.9353,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-8-49-0",
+            "sk": "retrieval_catalog",
+            "n": 8,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9924,
+            "pp_r": 0.007,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-4-32-0",
+            "sk": "retrieval_catalog",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.4329,
+            "pp_r": 0.5647,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-8-33-0",
+            "sk": "retrieval_catalog",
+            "n": 8,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9853,
+            "pp_r": 0.0134,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-68-35-0",
+            "sk": "retrieval_catalog",
+            "n": 68,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9577,
+            "pp_r": 0.0008,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-128-30-0",
+            "sk": "retrieval_catalog",
+            "n": 128,
+            "o": 1
+          },
+          {
+            "id": "dev-ret-4-8-0",
+            "sk": "retrieval_catalog",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.6915,
+            "pp_r": 0.3069,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-4-0-0",
+            "sk": "retrieval_catalog",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.4374,
+            "pp_r": 0.5617,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-16-18-0",
+            "sk": "retrieval_catalog",
+            "n": 16,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9971,
+            "pp_r": 0.0015,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-255-15-0",
+            "sk": "retrieval_catalog",
+            "n": 255
+          },
+          {
+            "id": "dev-ret-77-37-0",
+            "sk": "retrieval_catalog",
+            "n": 77,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9984,
+            "pp_r": 0.0,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-16-50-0",
+            "sk": "retrieval_catalog",
+            "n": 16,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9981,
+            "pp_r": 0.001,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-8-41-0",
+            "sk": "retrieval_catalog",
+            "n": 8,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9971,
+            "pp_r": 0.0016,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-8-1-0",
+            "sk": "retrieval_catalog",
+            "n": 8,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.949,
+            "pp_r": 0.0503,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-77-29-0",
+            "sk": "retrieval_catalog",
+            "n": 77,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9884,
+            "pp_r": 0.0002,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-128-22-0",
+            "sk": "retrieval_catalog",
+            "n": 128,
+            "o": 1
+          },
+          {
+            "id": "dev-ret-255-47-0",
+            "sk": "retrieval_catalog",
+            "n": 255
+          },
+          {
+            "id": "dev-ret-69-52-0",
+            "sk": "retrieval_catalog",
+            "n": 69,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9803,
+            "pp_r": 0.0005,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-69-12-0",
+            "sk": "retrieval_catalog",
+            "n": 69,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.965,
+            "pp_r": 0.0231,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-77-13-0",
+            "sk": "retrieval_catalog",
+            "n": 77,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9476,
+            "pp_r": 0.0076,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-69-20-0",
+            "sk": "retrieval_catalog",
+            "n": 69,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9948,
+            "pp_r": 0.0011,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-77-5-0",
+            "sk": "retrieval_catalog",
+            "n": 77,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9095,
+            "pp_r": 0.0833,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-68-11-0",
+            "sk": "retrieval_catalog",
+            "n": 68,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9215,
+            "pp_r": 0.0768,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-16-34-0",
+            "sk": "retrieval_catalog",
+            "n": 16,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9026,
+            "pp_r": 0.088,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-77-21-0",
+            "sk": "retrieval_catalog",
+            "n": 77,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9801,
+            "pp_r": 0.0021,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-69-4-0",
+            "sk": "retrieval_catalog",
+            "n": 69,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9991,
+            "pp_r": 0.0,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-68-19-0",
+            "sk": "retrieval_catalog",
+            "n": 68,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9959,
+            "pp_r": 0.0015,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-68-27-0",
+            "sk": "retrieval_catalog",
+            "n": 68,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9952,
+            "pp_r": 0.0,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-16-10-0",
+            "sk": "retrieval_catalog",
+            "n": 16,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9769,
+            "pp_r": 0.0219,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-8-9-0",
+            "sk": "retrieval_catalog",
+            "n": 8,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9813,
+            "pp_r": 0.0164,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-255-39-0",
+            "sk": "retrieval_catalog",
+            "n": 255
+          },
+          {
+            "id": "dev-ret-4-48-0",
+            "sk": "retrieval_catalog",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.8302,
+            "pp_r": 0.1687,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-8-25-0",
+            "sk": "retrieval_catalog",
+            "n": 8,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.991,
+            "pp_r": 0.0083,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-128-38-0",
+            "sk": "retrieval_catalog",
+            "n": 128,
+            "o": 1
+          },
+          {
+            "id": "dev-ret-16-42-0",
+            "sk": "retrieval_catalog",
+            "n": 16,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9947,
+            "pp_r": 0.0041,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-255-7-0",
+            "sk": "retrieval_catalog",
+            "n": 255
+          },
+          {
+            "id": "dev-wf-foundry-24-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 0,
+            "e": 0
+          },
+          {
+            "id": "dev-wf-foundry-27-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 0,
+            "e": 0
+          },
+          {
+            "id": "dev-wf-foundry-25-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-8-rej",
+            "sk": "state_workflow",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-17-rej",
+            "sk": "state_workflow",
+            "n": 2,
+            "o": 1,
+            "e": 0
+          },
+          {
+            "id": "dev-wf-foundry-22-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-3-rej",
+            "sk": "state_workflow",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-30-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-20-rej",
+            "sk": "state_workflow",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-23-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-29-rej",
+            "sk": "state_workflow",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-13-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-31-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-7-rej",
+            "sk": "state_workflow",
+            "n": 2,
+            "o": 1,
+            "e": 0
+          },
+          {
+            "id": "dev-wf-foundry-25-rej",
+            "sk": "state_workflow",
+            "n": 2,
+            "o": 1,
+            "e": 0
+          },
+          {
+            "id": "dev-wf-foundry-17-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-11-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-29-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 0,
+            "e": 0
+          },
+          {
+            "id": "dev-wf-foundry-5-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-4-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-10-rej",
+            "sk": "state_workflow",
+            "n": 2,
+            "o": 0,
+            "e": 0
+          },
+          {
+            "id": "dev-wf-foundry-6-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-10-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-2-rej",
+            "sk": "state_workflow",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-19-rej",
+            "sk": "state_workflow",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-tool-shipment-28-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9821,
+            "pp_r": 0.0174,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-booking-27-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.1926,
+            "pp_r": 0.7737,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-shipment-52-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.8999,
+            "pp_r": 0.0994,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-booking-35-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9427,
+            "pp_r": 0.0557,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-booking-45-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.8962,
+            "pp_r": 0.1021,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-booking-33-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9394,
+            "pp_r": 0.0591,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-booking-31-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9325,
+            "pp_r": 0.0587,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-booking-55-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.4724,
+            "pp_r": 0.527,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-booking-13-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9877,
+            "pp_r": 0.0121,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-shipment-20-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9249,
+            "pp_r": 0.0736,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-shipment-30-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9584,
+            "pp_r": 0.0408,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-shipment-40-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9596,
+            "pp_r": 0.0361,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-booking-15-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.6957,
+            "pp_r": 0.3039,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-booking-47-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.4307,
+            "pp_r": 0.5617,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-shipment-10-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.7947,
+            "pp_r": 0.2041,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-shipment-50-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9497,
+            "pp_r": 0.0465,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-shipment-0-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.8643,
+            "pp_r": 0.1325,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-shipment-54-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 0,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.1483,
+            "pp_r": 0.8272,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-booking-59-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.726,
+            "pp_r": 0.2629,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-booking-21-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.944,
+            "pp_r": 0.0558,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-shipment-60-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.2541,
+            "pp_r": 0.7238,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-booking-61-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.6258,
+            "pp_r": 0.3737,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-booking-41-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9088,
+            "pp_r": 0.09,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-shipment-14-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.2998,
+            "pp_r": 0.6862,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-shipment-32-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.852,
+            "pp_r": 0.1458,
+            "k": 1
+          }
+        ]
+      }
+    },
+    "mixed_pq": {
+      "train": {
+        "mode": "mixed_pq",
+        "fit_rows": 245,
+        "train_ret_le68": 16,
+        "train_ret_ge69": 9,
+        "epochs": 2,
+        "steps": 30,
+        "tokens": 211468,
+        "pq_exposures": 160,
+        "overflow_steps": 0,
+        "seconds": 599.91,
+        "tok_per_s": 352.5,
+        "peak_alloc_GiB": 5.862,
+        "first_loss": 0.8028,
+        "last_loss": 0.4232,
+        "losses": [
+          0.8028,
+          0.9224,
+          0.62,
+          1.8716,
+          0.7108,
+          0.3432,
+          0.4323,
+          0.2204,
+          0.6138,
+          0.5165,
+          0.6247,
+          0.5631,
+          0.6177,
+          0.1168,
+          0.8082,
+          0.2927,
+          0.5499,
+          0.3212,
+          0.3422,
+          0.2089,
+          0.5814,
+          0.4969,
+          0.625,
+          0.3406,
+          0.2841,
+          0.7494,
+          0.3574,
+          0.3257,
+          0.2835,
+          0.4232
+        ]
+      },
+      "eval": {
+        "arms": {
+          "once_raw": {
+            "n": 193,
+            "correct": 149,
+            "acc": 0.772,
+            "nll": 0.6042,
+            "brier": 0.3267,
+            "mean_p_Lq": 0.6608,
+            "mean_p_Lp": 0.0825,
+            "argmax_Lp": 7,
+            "by_skill": {
+              "arithmetic_symbolic": {
+                "correct": 9,
+                "n": 25,
+                "acc": 0.36
+              },
+              "code_execution": {
+                "correct": 10,
+                "n": 25,
+                "acc": 0.4
+              },
+              "policy_entailment": {
+                "correct": 19,
+                "n": 25,
+                "acc": 0.76
+              },
+              "rare_positive": {
+                "correct": 23,
+                "n": 25,
+                "acc": 0.92
+              },
+              "retrieval_catalog": {
+                "correct": 43,
+                "n": 43,
+                "acc": 1.0
+              },
+              "state_workflow": {
+                "correct": 21,
+                "n": 25,
+                "acc": 0.84
+              },
+              "tool_selection": {
+                "correct": 24,
+                "n": 25,
+                "acc": 0.96
+              }
+            },
+            "retrieval_le68": {
+              "correct": 25,
+              "n": 25
+            },
+            "retrieval_ge69": {
+              "correct": 18,
+              "n": 18
+            },
+            "rare_positive": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6667
+            }
+          },
+          "exact_lastmap": {
+            "n": 187,
+            "correct": 148,
+            "acc": 0.7914,
+            "nll": 0.4493,
+            "brier": 0.2491,
+            "mean_p_Lq": 0.6975,
+            "mean_p_Lp": 0.0808,
+            "argmax_Lp": 6,
+            "by_skill": {
+              "arithmetic_symbolic": {
+                "correct": 10,
+                "n": 25,
+                "acc": 0.4
+              },
+              "code_execution": {
+                "correct": 9,
+                "n": 25,
+                "acc": 0.36
+              },
+              "policy_entailment": {
+                "correct": 24,
+                "n": 25,
+                "acc": 0.96
+              },
+              "rare_positive": {
+                "correct": 23,
+                "n": 25,
+                "acc": 0.92
+              },
+              "retrieval_catalog": {
+                "correct": 37,
+                "n": 37,
+                "acc": 1.0
+              },
+              "state_workflow": {
+                "correct": 20,
+                "n": 25,
+                "acc": 0.8
+              },
+              "tool_selection": {
+                "correct": 25,
+                "n": 25,
+                "acc": 1.0
+              }
+            },
+            "retrieval_le68": {
+              "correct": 25,
+              "n": 25
+            },
+            "retrieval_ge69": {
+              "correct": 12,
+              "n": 12
+            },
+            "rare_positive": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6667
+            }
+          },
+          "rotated_lastmap": {
+            "n": 122,
+            "correct": 84,
+            "acc": 0.6885,
+            "nll": 0.5918,
+            "brier": 0.3147,
+            "mean_p_Lq": 0.6762,
+            "mean_p_Lp": 0.1213,
+            "argmax_Lp": 12,
+            "by_skill": {
+              "arithmetic_symbolic": {
+                "correct": 9,
+                "n": 25,
+                "acc": 0.36
+              },
+              "code_execution": {
+                "correct": 3,
+                "n": 25,
+                "acc": 0.12
+              },
+              "policy_entailment": {
+                "correct": 10,
+                "n": 10,
+                "acc": 1.0
+              },
+              "retrieval_catalog": {
+                "correct": 37,
+                "n": 37,
+                "acc": 1.0
+              },
+              "tool_selection": {
+                "correct": 25,
+                "n": 25,
+                "acc": 1.0
+              }
+            },
+            "retrieval_le68": {
+              "correct": 25,
+              "n": 25
+            },
+            "retrieval_ge69": {
+              "correct": 12,
+              "n": 12
+            },
+            "rare_positive": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "keep_letters_lastmap": {
+            "n": 122,
+            "correct": 96,
+            "acc": 0.7869,
+            "nll": 0.5112,
+            "brier": 0.2779,
+            "mean_p_Lq": 0.7198,
+            "mean_p_Lp": 0.0864,
+            "argmax_Lp": 9,
+            "by_skill": {
+              "arithmetic_symbolic": {
+                "correct": 15,
+                "n": 25,
+                "acc": 0.6
+              },
+              "code_execution": {
+                "correct": 10,
+                "n": 25,
+                "acc": 0.4
+              },
+              "policy_entailment": {
+                "correct": 9,
+                "n": 10,
+                "acc": 0.9
+              },
+              "retrieval_catalog": {
+                "correct": 37,
+                "n": 37,
+                "acc": 1.0
+              },
+              "tool_selection": {
+                "correct": 25,
+                "n": 25,
+                "acc": 1.0
+              }
+            },
+            "retrieval_le68": {
+              "correct": 25,
+              "n": 25
+            },
+            "retrieval_ge69": {
+              "correct": 12,
+              "n": 12
+            },
+            "rare_positive": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          }
+        },
+        "paired": {
+          "rotated_lastmap_vs_exact_lastmap": {
+            "n": 122,
+            "fixes": 5,
+            "harms": 11,
+            "net": -6
+          },
+          "keep_letters_lastmap_vs_exact_lastmap": {
+            "n": 122,
+            "fixes": 16,
+            "harms": 10,
+            "net": 6
+          },
+          "rotated_lastmap_vs_keep_letters_lastmap": {
+            "n": 122,
+            "fixes": 7,
+            "harms": 19,
+            "net": -12
+          },
+          "exact_lastmap_vs_once_raw": {
+            "n": 187,
+            "fixes": 11,
+            "harms": 6,
+            "net": 5
+          }
+        },
+        "matched_n": 122,
+        "matched_acc": {
+          "once_raw": 0.7131,
+          "exact_lastmap": 0.7377,
+          "rotated_lastmap": 0.6885,
+          "keep_letters_lastmap": 0.7869
+        },
+        "cal_temp": {
+          "temperature": 1.0845,
+          "nll_before": 0.6333,
+          "nll_after": 0.6319,
+          "n": 90
+        },
+        "eval_seconds": 254.7,
+        "skipped": {
+          "once_raw": 6,
+          "exact_lastmap": 12,
+          "rotated_lastmap": 12,
+          "keep_letters_lastmap": 12
+        },
+        "per_item": [
+          {
+            "id": "dev-arith-div_ceil_batches-8-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.2246,
+            "pp_r": 0.359,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-weighted_sum-45-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.1499,
+            "pp_r": 0.1063,
+            "k": 0
+          },
+          {
+            "id": "dev-arith-weighted_sum-39-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 1,
+            "pq_r": 0.3402,
+            "pp_r": 0.2163,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-two_step_discount-43-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 1,
+            "pq_r": 0.5062,
+            "pp_r": 0.1722,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-weighted_sum-33-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.4711,
+            "pp_r": 0.2857,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-div_ceil_batches-44-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.1381,
+            "pp_r": 0.3755,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-weighted_sum-15-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.1055,
+            "pp_r": 0.191,
+            "k": 0
+          },
+          {
+            "id": "dev-arith-two_step_discount-13-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.3988,
+            "pp_r": 0.4246,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-two_step_discount-7-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.1438,
+            "pp_r": 0.6345,
+            "k": 0
+          },
+          {
+            "id": "dev-arith-weighted_sum-18-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.3804,
+            "pp_r": 0.0797,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-weighted_sum-30-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 1,
+            "pq_r": 0.4973,
+            "pp_r": 0.1163,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-div_ceil_batches-38-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.2547,
+            "pp_r": 0.4007,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-two_step_discount-1-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.2906,
+            "pp_r": 0.179,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-div_ceil_batches-41-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.3424,
+            "pp_r": 0.2211,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-two_step_discount-37-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.374,
+            "pp_r": 0.1766,
+            "k": 0
+          },
+          {
+            "id": "dev-arith-weighted_sum-42-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.199,
+            "pp_r": 0.0553,
+            "k": 0
+          },
+          {
+            "id": "dev-arith-div_ceil_batches-14-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 1,
+            "pq_r": 0.5582,
+            "pp_r": 0.2807,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-div_ceil_batches-26-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.5854,
+            "pp_r": 0.1434,
+            "k": 0
+          },
+          {
+            "id": "dev-arith-div_ceil_batches-5-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.2931,
+            "pp_r": 0.2392,
+            "k": 0
+          },
+          {
+            "id": "dev-arith-div_ceil_batches-23-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 1,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.1387,
+            "pp_r": 0.1409,
+            "k": 0
+          },
+          {
+            "id": "dev-arith-weighted_sum-24-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.2087,
+            "pp_r": 0.0667,
+            "k": 0
+          },
+          {
+            "id": "dev-arith-weighted_sum-3-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.6389,
+            "pp_r": 0.2541,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-two_step_discount-28-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.4931,
+            "pp_r": 0.2898,
+            "k": 0
+          },
+          {
+            "id": "dev-arith-div_ceil_batches-35-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.2239,
+            "pp_r": 0.2007,
+            "k": 1
+          },
+          {
+            "id": "dev-arith-div_ceil_batches-47-0",
+            "sk": "arithmetic_symbolic",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.3801,
+            "pp_r": 0.424,
+            "k": 1
+          },
+          {
+            "id": "dev-code-branch_clamp-19-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.2078,
+            "pp_r": 0.2931,
+            "k": 0
+          },
+          {
+            "id": "dev-code-loop_branch-36-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.3325,
+            "pp_r": 0.3377,
+            "k": 1
+          },
+          {
+            "id": "dev-code-branch_clamp-28-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.3595,
+            "pp_r": 0.2981,
+            "k": 0
+          },
+          {
+            "id": "dev-code-list_comp-26-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.1954,
+            "pp_r": 0.1808,
+            "k": 0
+          },
+          {
+            "id": "dev-code-list_comp-20-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.1128,
+            "pp_r": 0.172,
+            "k": 0
+          },
+          {
+            "id": "dev-code-list_comp-14-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.1314,
+            "pp_r": 0.296,
+            "k": 0
+          },
+          {
+            "id": "dev-code-branch_clamp-1-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 1,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.3192,
+            "pp_r": 0.1373,
+            "k": 0
+          },
+          {
+            "id": "dev-code-loop_branch-27-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.2802,
+            "pp_r": 0.1926,
+            "k": 1
+          },
+          {
+            "id": "dev-code-loop_branch-3-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.1459,
+            "pp_r": 0.3499,
+            "k": 0
+          },
+          {
+            "id": "dev-code-loop_branch-21-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.314,
+            "pp_r": 0.2859,
+            "k": 0
+          },
+          {
+            "id": "dev-code-list_comp-8-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.1531,
+            "pp_r": 0.3504,
+            "k": 1
+          },
+          {
+            "id": "dev-code-branch_clamp-22-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.1944,
+            "pp_r": 0.1379,
+            "k": 0
+          },
+          {
+            "id": "dev-code-list_comp-29-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.2559,
+            "pp_r": 0.3553,
+            "k": 1
+          },
+          {
+            "id": "dev-code-branch_clamp-46-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 1,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.2466,
+            "pp_r": 0.3588,
+            "k": 1
+          },
+          {
+            "id": "dev-code-list_comp-17-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.2214,
+            "pp_r": 0.2589,
+            "k": 0
+          },
+          {
+            "id": "dev-code-list_comp-2-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.1864,
+            "pp_r": 0.2394,
+            "k": 1
+          },
+          {
+            "id": "dev-code-list_comp-11-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.2481,
+            "pp_r": 0.2768,
+            "k": 1
+          },
+          {
+            "id": "dev-code-branch_clamp-13-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.4252,
+            "pp_r": 0.1109,
+            "k": 0
+          },
+          {
+            "id": "dev-code-loop_branch-0-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 1,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.3336,
+            "pp_r": 0.1327,
+            "k": 1
+          },
+          {
+            "id": "dev-code-loop_branch-42-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.2829,
+            "pp_r": 0.1236,
+            "k": 0
+          },
+          {
+            "id": "dev-code-loop_branch-6-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.2037,
+            "pp_r": 0.2272,
+            "k": 0
+          },
+          {
+            "id": "dev-code-branch_clamp-31-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.0782,
+            "pp_r": 0.3294,
+            "k": 0
+          },
+          {
+            "id": "dev-code-list_comp-35-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.2453,
+            "pp_r": 0.2453,
+            "k": 1
+          },
+          {
+            "id": "dev-code-loop_branch-24-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 0,
+            "e": 0,
+            "r": 0,
+            "pq_r": 0.2432,
+            "pp_r": 0.0881,
+            "k": 0
+          },
+          {
+            "id": "dev-code-loop_branch-33-0",
+            "sk": "code_execution",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 0,
+            "pq_r": 0.2613,
+            "pp_r": 0.3627,
+            "k": 1
+          },
+          {
+            "id": "dev-pol-customs-68-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-customs-32-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 0,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-permit-27-0",
+            "sk": "policy_entailment",
+            "n": 5,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.7271,
+            "pp_r": 0.2436,
+            "k": 0
+          },
+          {
+            "id": "dev-pol-permit-51-0",
+            "sk": "policy_entailment",
+            "n": 5,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.8829,
+            "pp_r": 0.1071,
+            "k": 1
+          },
+          {
+            "id": "dev-pol-permit-17-0",
+            "sk": "policy_entailment",
+            "n": 5,
+            "o": 0,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.8228,
+            "pp_r": 0.0423,
+            "k": 1
+          },
+          {
+            "id": "dev-pol-permit-33-0",
+            "sk": "policy_entailment",
+            "n": 5,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9865,
+            "pp_r": 0.0126,
+            "k": 1
+          },
+          {
+            "id": "dev-pol-permit-39-0",
+            "sk": "policy_entailment",
+            "n": 5,
+            "o": 0,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.7499,
+            "pp_r": 0.1597,
+            "k": 1
+          },
+          {
+            "id": "dev-pol-customs-62-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-permit-31-0",
+            "sk": "policy_entailment",
+            "n": 5,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.4663,
+            "pp_r": 0.2496,
+            "k": 1
+          },
+          {
+            "id": "dev-pol-customs-66-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 0,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-customs-72-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-permit-79-0",
+            "sk": "policy_entailment",
+            "n": 5,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.7421,
+            "pp_r": 0.1876,
+            "k": 1
+          },
+          {
+            "id": "dev-pol-customs-38-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-customs-26-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-customs-52-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-permit-73-0",
+            "sk": "policy_entailment",
+            "n": 5,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.8726,
+            "pp_r": 0.1092,
+            "k": 1
+          },
+          {
+            "id": "dev-pol-permit-11-0",
+            "sk": "policy_entailment",
+            "n": 5,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9509,
+            "pp_r": 0.0431,
+            "k": 1
+          },
+          {
+            "id": "dev-pol-customs-6-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-permit-41-0",
+            "sk": "policy_entailment",
+            "n": 5,
+            "o": 0,
+            "e": 0,
+            "r": 1,
+            "pq_r": 0.939,
+            "pp_r": 0.0214,
+            "k": 1
+          },
+          {
+            "id": "dev-pol-customs-34-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-customs-30-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-customs-44-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 0,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-customs-40-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-customs-74-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-pol-customs-78-0",
+            "sk": "policy_entailment",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-0-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 0,
+            "e": 0
+          },
+          {
+            "id": "dev-asp-5-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 0,
+            "e": 0
+          },
+          {
+            "id": "dev-asp-28-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-36-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-3-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-34-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-39-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-14-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-33-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-22-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-8-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-31-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-32-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-12-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-23-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-4-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-7-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-26-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-11-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-9-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-13-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-6-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-27-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-37-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-asp-30-0",
+            "sk": "rare_positive",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-ret-255-55-0",
+            "sk": "retrieval_catalog",
+            "n": 255
+          },
+          {
+            "id": "dev-ret-128-6-0",
+            "sk": "retrieval_catalog",
+            "n": 128,
+            "o": 1
+          },
+          {
+            "id": "dev-ret-128-54-0",
+            "sk": "retrieval_catalog",
+            "n": 128,
+            "o": 1
+          },
+          {
+            "id": "dev-ret-68-43-0",
+            "sk": "retrieval_catalog",
+            "n": 68,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9958,
+            "pp_r": 0.0012,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-69-28-0",
+            "sk": "retrieval_catalog",
+            "n": 69,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9918,
+            "pp_r": 0.001,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-16-2-0",
+            "sk": "retrieval_catalog",
+            "n": 16,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9986,
+            "pp_r": 0.0004,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-68-51-0",
+            "sk": "retrieval_catalog",
+            "n": 68,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9917,
+            "pp_r": 0.0,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-77-53-0",
+            "sk": "retrieval_catalog",
+            "n": 77,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9813,
+            "pp_r": 0.0,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-8-17-0",
+            "sk": "retrieval_catalog",
+            "n": 8,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9987,
+            "pp_r": 0.0009,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-128-14-0",
+            "sk": "retrieval_catalog",
+            "n": 128,
+            "o": 1
+          },
+          {
+            "id": "dev-ret-255-23-0",
+            "sk": "retrieval_catalog",
+            "n": 255
+          },
+          {
+            "id": "dev-ret-69-44-0",
+            "sk": "retrieval_catalog",
+            "n": 69,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9047,
+            "pp_r": 0.0008,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-68-3-0",
+            "sk": "retrieval_catalog",
+            "n": 68,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9987,
+            "pp_r": 0.0,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-4-16-0",
+            "sk": "retrieval_catalog",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9603,
+            "pp_r": 0.0384,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-8-49-0",
+            "sk": "retrieval_catalog",
+            "n": 8,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9948,
+            "pp_r": 0.0043,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-4-32-0",
+            "sk": "retrieval_catalog",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9666,
+            "pp_r": 0.0306,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-8-33-0",
+            "sk": "retrieval_catalog",
+            "n": 8,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9929,
+            "pp_r": 0.0053,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-68-35-0",
+            "sk": "retrieval_catalog",
+            "n": 68,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9258,
+            "pp_r": 0.0003,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-128-30-0",
+            "sk": "retrieval_catalog",
+            "n": 128,
+            "o": 1
+          },
+          {
+            "id": "dev-ret-4-8-0",
+            "sk": "retrieval_catalog",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.968,
+            "pp_r": 0.0306,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-4-0-0",
+            "sk": "retrieval_catalog",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9616,
+            "pp_r": 0.0334,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-16-18-0",
+            "sk": "retrieval_catalog",
+            "n": 16,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9984,
+            "pp_r": 0.0004,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-255-15-0",
+            "sk": "retrieval_catalog",
+            "n": 255
+          },
+          {
+            "id": "dev-ret-77-37-0",
+            "sk": "retrieval_catalog",
+            "n": 77,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9986,
+            "pp_r": 0.0,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-16-50-0",
+            "sk": "retrieval_catalog",
+            "n": 16,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.999,
+            "pp_r": 0.0004,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-8-41-0",
+            "sk": "retrieval_catalog",
+            "n": 8,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9979,
+            "pp_r": 0.0009,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-8-1-0",
+            "sk": "retrieval_catalog",
+            "n": 8,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9924,
+            "pp_r": 0.0064,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-77-29-0",
+            "sk": "retrieval_catalog",
+            "n": 77,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9957,
+            "pp_r": 0.0,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-128-22-0",
+            "sk": "retrieval_catalog",
+            "n": 128,
+            "o": 1
+          },
+          {
+            "id": "dev-ret-255-47-0",
+            "sk": "retrieval_catalog",
+            "n": 255
+          },
+          {
+            "id": "dev-ret-69-52-0",
+            "sk": "retrieval_catalog",
+            "n": 69,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9875,
+            "pp_r": 0.0003,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-69-12-0",
+            "sk": "retrieval_catalog",
+            "n": 69,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9959,
+            "pp_r": 0.0006,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-77-13-0",
+            "sk": "retrieval_catalog",
+            "n": 77,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9186,
+            "pp_r": 0.0045,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-69-20-0",
+            "sk": "retrieval_catalog",
+            "n": 69,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9953,
+            "pp_r": 0.0005,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-77-5-0",
+            "sk": "retrieval_catalog",
+            "n": 77,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9719,
+            "pp_r": 0.0225,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-68-11-0",
+            "sk": "retrieval_catalog",
+            "n": 68,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9237,
+            "pp_r": 0.0724,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-16-34-0",
+            "sk": "retrieval_catalog",
+            "n": 16,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9837,
+            "pp_r": 0.0092,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-77-21-0",
+            "sk": "retrieval_catalog",
+            "n": 77,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9917,
+            "pp_r": 0.0004,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-69-4-0",
+            "sk": "retrieval_catalog",
+            "n": 69,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9987,
+            "pp_r": 0.0,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-68-19-0",
+            "sk": "retrieval_catalog",
+            "n": 68,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9942,
+            "pp_r": 0.001,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-68-27-0",
+            "sk": "retrieval_catalog",
+            "n": 68,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9933,
+            "pp_r": 0.0,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-16-10-0",
+            "sk": "retrieval_catalog",
+            "n": 16,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.998,
+            "pp_r": 0.001,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-8-9-0",
+            "sk": "retrieval_catalog",
+            "n": 8,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.991,
+            "pp_r": 0.006,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-255-39-0",
+            "sk": "retrieval_catalog",
+            "n": 255
+          },
+          {
+            "id": "dev-ret-4-48-0",
+            "sk": "retrieval_catalog",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9896,
+            "pp_r": 0.0094,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-8-25-0",
+            "sk": "retrieval_catalog",
+            "n": 8,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9944,
+            "pp_r": 0.0048,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-128-38-0",
+            "sk": "retrieval_catalog",
+            "n": 128,
+            "o": 1
+          },
+          {
+            "id": "dev-ret-16-42-0",
+            "sk": "retrieval_catalog",
+            "n": 16,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9979,
+            "pp_r": 0.0008,
+            "k": 1
+          },
+          {
+            "id": "dev-ret-255-7-0",
+            "sk": "retrieval_catalog",
+            "n": 255
+          },
+          {
+            "id": "dev-wf-foundry-24-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 0,
+            "e": 0
+          },
+          {
+            "id": "dev-wf-foundry-27-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 0,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-25-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-8-rej",
+            "sk": "state_workflow",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-17-rej",
+            "sk": "state_workflow",
+            "n": 2,
+            "o": 1,
+            "e": 0
+          },
+          {
+            "id": "dev-wf-foundry-22-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-3-rej",
+            "sk": "state_workflow",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-30-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-20-rej",
+            "sk": "state_workflow",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-23-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-29-rej",
+            "sk": "state_workflow",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-13-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-31-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-7-rej",
+            "sk": "state_workflow",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-25-rej",
+            "sk": "state_workflow",
+            "n": 2,
+            "o": 1,
+            "e": 0
+          },
+          {
+            "id": "dev-wf-foundry-17-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-11-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-29-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 0,
+            "e": 0
+          },
+          {
+            "id": "dev-wf-foundry-5-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-4-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-10-rej",
+            "sk": "state_workflow",
+            "n": 2,
+            "o": 0,
+            "e": 0
+          },
+          {
+            "id": "dev-wf-foundry-6-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-10-stage",
+            "sk": "state_workflow",
+            "n": 4,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-2-rej",
+            "sk": "state_workflow",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-wf-foundry-19-rej",
+            "sk": "state_workflow",
+            "n": 2,
+            "o": 1,
+            "e": 1
+          },
+          {
+            "id": "dev-tool-shipment-28-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9972,
+            "pp_r": 0.0014,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-booking-27-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.8245,
+            "pp_r": 0.1411,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-shipment-52-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9936,
+            "pp_r": 0.0057,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-booking-35-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9857,
+            "pp_r": 0.0124,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-booking-45-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9861,
+            "pp_r": 0.0122,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-booking-33-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9923,
+            "pp_r": 0.0055,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-booking-31-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9727,
+            "pp_r": 0.0184,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-booking-55-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9391,
+            "pp_r": 0.06,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-booking-13-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9955,
+            "pp_r": 0.0041,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-shipment-20-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9877,
+            "pp_r": 0.0103,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-shipment-30-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9922,
+            "pp_r": 0.0065,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-shipment-40-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9811,
+            "pp_r": 0.0129,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-booking-15-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9882,
+            "pp_r": 0.0112,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-booking-47-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9593,
+            "pp_r": 0.0333,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-shipment-10-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9848,
+            "pp_r": 0.014,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-shipment-50-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9911,
+            "pp_r": 0.0037,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-shipment-0-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9476,
+            "pp_r": 0.0494,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-shipment-54-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 0,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.7392,
+            "pp_r": 0.2476,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-booking-59-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.8147,
+            "pp_r": 0.1604,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-booking-21-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9814,
+            "pp_r": 0.018,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-shipment-60-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.7611,
+            "pp_r": 0.2321,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-booking-61-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9819,
+            "pp_r": 0.0177,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-booking-41-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9924,
+            "pp_r": 0.0056,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-shipment-14-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9395,
+            "pp_r": 0.053,
+            "k": 1
+          },
+          {
+            "id": "dev-tool-shipment-32-0",
+            "sk": "tool_selection",
+            "n": 4,
+            "o": 1,
+            "e": 1,
+            "r": 1,
+            "pq_r": 0.9741,
+            "pp_r": 0.0236,
+            "k": 1
+          }
+        ]
+      }
+    }
+  }
+}
