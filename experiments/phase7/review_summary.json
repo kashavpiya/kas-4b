@@ -1,0 +1,11 @@
+{
+  "input_digest": "dbf2cc34571bf36bd698bae36c09ae4498e61939be9803b16c8b6c2f24444746",
+  "counts": {
+    "ambiguous": 23,
+    "wording": 16,
+    "unverified": 26,
+    "key_review": 5,
+    "arithmetic_consistent": 8,
+    "missing_context": 6
+  }
+}
