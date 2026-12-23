@@ -1,0 +1,16 @@
+{
+  "operations": [
+    "+",
+    "-",
+    "*",
+    "/"
+  ],
+  "formats": [
+    "expression",
+    "annotated",
+    "result"
+  ],
+  "sets_per_operation": 12,
+  "rows": 576,
+  "sha256": "bac05189438f711e5c892b5c37fd1dd10830af867a6451e89fca70c7e321632b"
+}
