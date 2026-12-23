@@ -1,0 +1,21 @@
+{
+  "blocks": 24,
+  "operations": [
+    "+",
+    "-",
+    "*",
+    "/"
+  ],
+  "views": [
+    "largest",
+    "supplied",
+    "smallest",
+    "noise",
+    "rotate",
+    "units",
+    "calculate",
+    "copy"
+  ],
+  "rows": 768,
+  "sha256": "07073f5ae1dda637c833e3f59549188a096876bd9a6af81cd19e19812f9c0fd9"
+}
