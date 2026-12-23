@@ -20,7 +20,7 @@ from kas_engine.prompts import alphabet, render
 ARMS = ("once_raw","exact_lastmap","rotated_lastmap")
 
 
-def evaluate(name, rows, report):
+def evaluate(name, rows, report, *, arms=ARMS, out=OUT):
     hybrid = name == "q35"
     model, tok = load(str(ROOT/("base35" if hybrid else "base")), lazy=True)
     nn.quantize(model, group_size=64, bits=4, class_predicate=lambda p,m:isinstance(m,nn.Linear))
@@ -34,7 +34,7 @@ def evaluate(name, rows, report):
     encoded = []
     for row in rows:
         a = build_eval_arms(row,labels,seed=2512)
-        inputs = [tok.encode(render(tok,a[k]),add_special_tokens=False) for k in ARMS]
+        inputs = [tok.encode(render(tok,a[k]),add_special_tokens=False) for k in arms]
         assert max(map(len,inputs)) <= 2048
         encoded.append((row,a,inputs))
 
@@ -51,7 +51,7 @@ def evaluate(name, rows, report):
     for seed in SEEDS:
         for mode in MODES:
             key = f"{name}-{seed}"
-            dest = OUT/f"{key}-{mode}.jsonl"
+            dest = out/f"{key}-{mode}.jsonl"
             d = folder(name,seed)/mode
             path = d/"adapters.safetensors"
             assert checksum(path)==report["checkpoints"][key][mode]["sha256"]
@@ -68,15 +68,15 @@ def evaluate(name, rows, report):
             with tmp.open("w") as f:
                 for i,(row,a,inputs) in enumerate(encoded):
                     record = dict(id=row["id"],domain=row["domain"],gold=a["target_idx_q"],old=a["lp_idx"])
-                    for j in range(3):
-                        k = (i+j)%3
+                    for j in range(len(arms)):
+                        k = (i+j)%len(arms)
                         p,ms = predict(inputs[k],a["n_opts"])
-                        record[ARMS[k]] = dict(probs=p,ms=ms,pred=p.index(max(p)))
+                        record[arms[k]] = dict(probs=p,ms=ms,pred=p.index(max(p)))
                     print(json.dumps(record),file=f,flush=True)
             tmp.replace(dest)
             print(time.strftime("%H:%M:%S"),dest,flush=True)
             with open("PROGRESS.md","a") as f:
-                print("-",time.strftime("%H:%M UTC",time.gmtime()),key,mode,"completed 144 development items across three formats.",file=f)
+                print("-",time.strftime("%H:%M UTC",time.gmtime()),out.name,key,mode,f"completed {len(rows)} development items across {len(arms)} formats.",file=f)
 
 
 def main():
