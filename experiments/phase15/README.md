@@ -1,0 +1,9 @@
+# Phase 15 selection screen
+
+Frozen before scoring. Use current engine inline JSON with exact repetition, no added instruction, batch one on local MLX, same allowed-option probabilities and no prefix reuse. Compare frozen Kas v1 in its stored precision and a four-bit linear-only conversion against Qwen3 mixed and Qwen3.5 starting, control and targeted adapters with four-bit linear bases. Use final checkpoints and all three fitted seeds. Time warmed model execution through synchronized answer probabilities excluding tokenization. Record Brier, negative log likelihood and accuracy. This is an engine-format development comparison. Production runtime parity remains untested.
+
+Primary contrast is Qwen3.5 targeted minus native v1 accuracy on 160 unused CommonsenseQA validation concepts in filtered local file order. Phase 14 MMLU (16 subjects × 8) is a reused regression check. Report datasets separately, pairing each item after averaging over fitted seeds. Resample items for CommonsenseQA and subjects then items for MMLU, 10,000 bootstrap draws with seed 2512. Pretraining and historical v1 training overlap are unknown.
+
+Recommend independent release qualification of the primary candidate only if its primary lower 95% endpoint exceeds zero, its MMLU point loss is no more than two percentage points and its mean model time on each panel is at most 1.25 times native v1. Other recipes are exploratory. Rank them descriptively by the equal-weight mean of the two cohort accuracies, then lower mean time. Never choose the highest individual seed. No model promotion, spending, locked evaluation or runtime changes.
+
+Run experiments.phase15.design, score and report as Python modules from the project root with prior local files present. The pinned v1 [weight metadata](https://huggingface.co/kpiya/kas-4b/tree/d0979b70aa06adca5553110f40745c040786b63e) supplies the expected SHA-256. Development prompts and outputs remain local.
