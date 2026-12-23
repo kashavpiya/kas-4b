@@ -34,11 +34,11 @@ def eligible(row):
             and len(json.dumps(q)) < 1700)
 
 
-def candidates():
+def candidates(subjects=SUBJECTS):
     import duckdb
     for text, subject, choices, answer in duckdb.sql(
             "select question, subject, choices, answer from 'work/phase3/dev.parquet'").fetchall():
-        if subject not in SUBJECTS or answer not in range(4) or len(choices) != 4:
+        if subject not in subjects or answer not in range(4) or len(choices) != 4:
             continue
         key = hashlib.sha256(text.encode()).hexdigest()
         yield dict(id="mmlu-"+key, group_id=key, domain=subject, state={},
@@ -50,8 +50,7 @@ def candidates():
     yield from read("work/external/csqa.jsonl")[400:]
 
 
-def main():
-    pool = [r for r in candidates() if eligible(r)]
+def screen(pool, previous=()):
     def stem(r):
         return r["questions"]["q"]["instructions"]
     available = set().union(*(grams(stem(r)) for r in pool))
@@ -64,15 +63,26 @@ def main():
             for line in f:
                 blocked.update(available.intersection(grams(line)))
     old = read("work/external/csqa.jsonl")[:400] + sum(cohorts().values(), [])
-    for row in old:
+    for row in old + list(previous):
         blocked.update(grams(json.dumps(row, ensure_ascii=False)))
+    def accept(row):
+        phrases = grams(stem(row))
+        if not phrases or blocked & phrases:
+            return False
+        blocked.update(phrases)
+        return True
+    return accept
+
+
+def main():
+    pool = [r for r in candidates() if eligible(r)]
+    accept = screen(pool)
     selected = []
     for subject in SUBJECTS + ["commonsense_qa"]:
         keep = []
         for row in sorted(pool, key=lambda r:r["id"]):
-            if row["domain"] != subject or blocked & grams(stem(row)):
+            if row["domain"] != subject or not accept(row):
                 continue
-            blocked.update(grams(stem(row)))
             keep.append(row)
             if len(keep) == 16:
                 break
