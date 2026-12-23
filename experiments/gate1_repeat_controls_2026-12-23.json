@@ -1,0 +1,30 @@
+{
+  "run_date_utc": "2026-12-23",
+  "model": "work/kas-4b (frozen v1 via MLX)",
+  "dataset": "work/mcq.jsonl (48 unique When2Call source IDs, seed 2512, excluding previous_pilot.txt; exploratory dev only)",
+  "arms": {
+    "once_raw": {"correct": 25, "n": 48, "acc": 0.5208, "tokens": 27339, "nll": 1.2939, "brier": 0.6358, "mean_p_Lq": 0.4735, "mean_p_Lp": 0.1762, "argmax_Lp": 8},
+    "exact_raw": {"correct": 23, "n": 48, "acc": 0.4792, "tokens": 52621, "nll": 1.2826, "brier": 0.6234, "mean_p_Lq": 0.4839, "mean_p_Lp": 0.1871, "argmax_Lp": 10},
+    "rotated_raw": {"correct": 20, "n": 48, "acc": 0.4167, "tokens": 52621, "nll": 1.2637, "brier": 0.6789, "mean_p_Lq": 0.4012, "mean_p_Lp": 0.2519, "argmax_Lp": 10},
+    "exact_lastmap": {"correct": 25, "n": 48, "acc": 0.5208, "tokens": 53780, "nll": 1.2862, "brier": 0.6253, "mean_p_Lq": 0.4873, "mean_p_Lp": 0.1865, "argmax_Lp": 9},
+    "rotated_lastmap": {"correct": 20, "n": 48, "acc": 0.4167, "tokens": 53780, "nll": 1.2712, "brier": 0.6810, "mean_p_Lq": 0.4032, "mean_p_Lp": 0.2528, "argmax_Lp": 11},
+    "keep_letters_lastmap": {"correct": 20, "n": 48, "acc": 0.4167, "tokens": 53780, "nll": 1.3127, "brier": 0.6568, "mean_p_Lq": 0.4759, "mean_p_Lp": 0.1823, "argmax_Lp": 11},
+    "indep_p_standalone": {"correct": 25, "n": 48, "acc": 0.5208, "nll": 1.2982},
+    "indep_avg": {"correct": 24, "n": 48, "acc": 0.5000, "tokens": 54672, "nll": 1.2216, "brier": 0.6173, "mean_p_Lq": 0.4749, "mean_p_Lp": 0.1762, "argmax_Lp": 10}
+  },
+  "paired_fixes_harms": {
+    "rotated_raw_vs_exact_raw": {"fixes": 3, "harms": 6, "net": -3},
+    "exact_lastmap_vs_exact_raw": {"fixes": 2, "harms": 0, "net": 2},
+    "rotated_lastmap_vs_exact_lastmap": {"fixes": 0, "harms": 5, "net": -5},
+    "keep_letters_lastmap_vs_exact_lastmap": {"fixes": 0, "harms": 5, "net": -5},
+    "rotated_lastmap_vs_keep_letters_lastmap": {"fixes": 2, "harms": 2, "net": 0},
+    "indep_avg_vs_once_raw": {"fixes": 1, "harms": 2, "net": -1},
+    "indep_avg_vs_exact_lastmap": {"fixes": 1, "harms": 2, "net": -1}
+  },
+  "class_correct": {
+    "cannot_answer": {"n": 24, "once_raw": 9, "exact_lastmap": 8, "rotated_lastmap": 5, "keep_letters_lastmap": 5, "indep_avg": 8},
+    "request_for_info": {"n": 13, "once_raw": 6, "exact_lastmap": 6, "rotated_lastmap": 5, "keep_letters_lastmap": 4, "indep_avg": 5},
+    "tool_call": {"n": 11, "once_raw": 10, "exact_lastmap": 11, "rotated_lastmap": 10, "keep_letters_lastmap": 11, "indep_avg": 11}
+  },
+  "caveat": "Exploratory 48-case single-domain (When2Call) diagnostic on frozen Kas v1 only; do not generalize or claim benchmark improvements."
+}
