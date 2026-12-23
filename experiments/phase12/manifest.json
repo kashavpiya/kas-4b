@@ -1,0 +1,11 @@
+{
+  "operations": [
+    "+",
+    "-",
+    "*",
+    "/"
+  ],
+  "sets_per_operation": 12,
+  "rows": 768,
+  "sha256": "cf5a90e20234bf54b8b438063355d00fd90efff0cdebfdfe2ca864b25ba5549a"
+}
