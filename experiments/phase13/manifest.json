@@ -1,0 +1,20 @@
+{
+  "families": [
+    "+",
+    "-",
+    "*",
+    "/",
+    "queue",
+    "swap",
+    "intersection",
+    "chain"
+  ],
+  "layouts": [
+    "inline",
+    "boundary",
+    "lines"
+  ],
+  "sets_per_family": 6,
+  "rows": 2304,
+  "sha256": "42c4671c45eee8f9a39ad32d4929cf1b83da6812504c7b1a351e762417b7ed6f"
+}
