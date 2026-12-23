@@ -1,0 +1,174 @@
+{
+  "arms": {
+    "once_raw": {
+      "n": 214,
+      "correct": 139,
+      "acc": 0.6495,
+      "nll": 1.5387,
+      "brier": 0.5406,
+      "mean_p_Lq": 0.381,
+      "mean_p_Lp": 0.012,
+      "argmax_Lp": 3,
+      "by_skill": {
+        "retrieval_catalog": {
+          "correct": 139,
+          "n": 214,
+          "acc": 0.6495
+        }
+      },
+      "retrieval_le68": {
+        "correct": 47,
+        "n": 68
+      },
+      "retrieval_ge69": {
+        "correct": 92,
+        "n": 146
+      },
+      "rare_positive": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "exact_lastmap": {
+      "n": 214,
+      "correct": 199,
+      "acc": 0.9299,
+      "nll": 0.7061,
+      "brier": 0.2729,
+      "mean_p_Lq": 0.562,
+      "mean_p_Lp": 0.0075,
+      "argmax_Lp": 1,
+      "by_skill": {
+        "retrieval_catalog": {
+          "correct": 199,
+          "n": 214,
+          "acc": 0.9299
+        }
+      },
+      "retrieval_le68": {
+        "correct": 61,
+        "n": 68
+      },
+      "retrieval_ge69": {
+        "correct": 138,
+        "n": 146
+      },
+      "rare_positive": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "rotated_lastmap": {
+      "n": 214,
+      "correct": 146,
+      "acc": 0.6822,
+      "nll": 1.4782,
+      "brier": 0.5738,
+      "mean_p_Lq": 0.3037,
+      "mean_p_Lp": 0.1214,
+      "argmax_Lp": 46,
+      "by_skill": {
+        "retrieval_catalog": {
+          "correct": 146,
+          "n": 214,
+          "acc": 0.6822
+        }
+      },
+      "retrieval_le68": {
+        "correct": 51,
+        "n": 68
+      },
+      "retrieval_ge69": {
+        "correct": 95,
+        "n": 146
+      },
+      "rare_positive": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "keep_letters_lastmap": {
+      "n": 214,
+      "correct": 202,
+      "acc": 0.9439,
+      "nll": 0.6925,
+      "brier": 0.2674,
+      "mean_p_Lq": 0.5509,
+      "mean_p_Lp": 0.007,
+      "argmax_Lp": 0,
+      "by_skill": {
+        "retrieval_catalog": {
+          "correct": 202,
+          "n": 214,
+          "acc": 0.9439
+        }
+      },
+      "retrieval_le68": {
+        "correct": 63,
+        "n": 68
+      },
+      "retrieval_ge69": {
+        "correct": 139,
+        "n": 146
+      },
+      "rare_positive": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "paired": {
+    "rotated_lastmap_vs_exact_lastmap": {
+      "n": 214,
+      "fixes": 3,
+      "harms": 56,
+      "net": -53
+    },
+    "keep_letters_lastmap_vs_exact_lastmap": {
+      "n": 214,
+      "fixes": 9,
+      "harms": 6,
+      "net": 3
+    },
+    "rotated_lastmap_vs_keep_letters_lastmap": {
+      "n": 214,
+      "fixes": 3,
+      "harms": 59,
+      "net": -56
+    },
+    "exact_lastmap_vs_once_raw": {
+      "n": 214,
+      "fixes": 61,
+      "harms": 1,
+      "net": 60
+    }
+  },
+  "elapsed_seconds": 506.35,
+  "limit_tokens": 3072,
+  "shift_override": null,
+  "model": "work/kas-4b",
+  "split": "work/gate2_v2/position_sweep.jsonl",
+  "skipped_over_limit": {
+    "once_raw": 0,
+    "exact_lastmap": 0,
+    "rotated_lastmap": 0,
+    "keep_letters_lastmap": 0
+  },
+  "caveat": "Frozen model development diagnostic only. See split and model fields for provenance."
+}

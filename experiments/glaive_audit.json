@@ -1,0 +1,21 @@
+{
+  "revision": "e7f4b6456019f5d8bcb991ef0dd67d8ff23221ac",
+  "sha256": "e9b5d671812b5ca2fbd7b625a37d5c99a19576c37252cdc806defe256aea6dad",
+  "rows": 112960,
+  "counts": {
+    "not_two_tools": 97960,
+    "no_immediate_call": 4502,
+    "candidates": 1905,
+    "argument_type_or_enum": 1088,
+    "unsupported_call_format": 1148,
+    "ambiguous_or_missing_tool": 260,
+    "duplicate_query": 6086,
+    "malformed": 9,
+    "argument_keys": 2
+  },
+  "positions": {
+    "0": 894,
+    "1": 1011
+  },
+  "status": "Quarantine only. Requires provenance, semantic review and decontamination."
+}

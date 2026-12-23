@@ -1,0 +1,187 @@
+{
+  "arms": {
+    "once_raw": {
+      "n": 200,
+      "correct": 152,
+      "acc": 0.76,
+      "nll": 0.6235,
+      "brier": 0.334,
+      "mean_p_Lq": 0.7023,
+      "mean_p_Lp": 0.064,
+      "argmax_Lp": 12,
+      "by_skill": {
+        "commonsense": {
+          "correct": 152,
+          "n": 200,
+          "acc": 0.76
+        }
+      },
+      "retrieval_le68": {
+        "correct": 0,
+        "n": 0
+      },
+      "retrieval_ge69": {
+        "correct": 0,
+        "n": 0
+      },
+      "rare_positive": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "once_lastmap": {
+      "n": 200,
+      "correct": 153,
+      "acc": 0.765,
+      "nll": 0.6217,
+      "brier": 0.3367,
+      "mean_p_Lq": 0.7,
+      "mean_p_Lp": 0.0654,
+      "argmax_Lp": 12,
+      "by_skill": {
+        "commonsense": {
+          "correct": 153,
+          "n": 200,
+          "acc": 0.765
+        }
+      },
+      "retrieval_le68": {
+        "correct": 0,
+        "n": 0
+      },
+      "retrieval_ge69": {
+        "correct": 0,
+        "n": 0
+      },
+      "rare_positive": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "exact_raw": {
+      "n": 200,
+      "correct": 159,
+      "acc": 0.795,
+      "nll": 0.5438,
+      "brier": 0.285,
+      "mean_p_Lq": 0.7542,
+      "mean_p_Lp": 0.0537,
+      "argmax_Lp": 9,
+      "by_skill": {
+        "commonsense": {
+          "correct": 159,
+          "n": 200,
+          "acc": 0.795
+        }
+      },
+      "retrieval_le68": {
+        "correct": 0,
+        "n": 0
+      },
+      "retrieval_ge69": {
+        "correct": 0,
+        "n": 0
+      },
+      "rare_positive": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "exact_lastmap": {
+      "n": 200,
+      "correct": 159,
+      "acc": 0.795,
+      "nll": 0.5467,
+      "brier": 0.2873,
+      "mean_p_Lq": 0.7535,
+      "mean_p_Lp": 0.0549,
+      "argmax_Lp": 9,
+      "by_skill": {
+        "commonsense": {
+          "correct": 159,
+          "n": 200,
+          "acc": 0.795
+        }
+      },
+      "retrieval_le68": {
+        "correct": 0,
+        "n": 0
+      },
+      "retrieval_ge69": {
+        "correct": 0,
+        "n": 0
+      },
+      "rare_positive": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "paired": {
+    "exact_lastmap_vs_once_raw": {
+      "n": 200,
+      "fixes": 8,
+      "harms": 1,
+      "net": 7
+    }
+  },
+  "complete_n": 200,
+  "paired_delta_ci95": {
+    "exact_raw-once_raw": [
+      0.035,
+      [
+        0.01,
+        0.065
+      ]
+    ],
+    "exact_lastmap-once_lastmap": [
+      0.03,
+      [
+        0.0,
+        0.06
+      ]
+    ],
+    "once_lastmap-once_raw": [
+      0.005,
+      [
+        -0.01,
+        0.025
+      ]
+    ],
+    "exact_lastmap-exact_raw": [
+      0.0,
+      [
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "elapsed_seconds": 70.62,
+  "limit_tokens": 3072,
+  "shift_override": null,
+  "model": "work/kas-4b",
+  "split": "work/external/csqa.jsonl",
+  "skipped_over_limit": {
+    "once_raw": 0,
+    "once_lastmap": 0,
+    "exact_raw": 0,
+    "exact_lastmap": 0
+  },
+  "caveat": "Frozen model development diagnostic only. See split and model fields for provenance."
+}

@@ -1,0 +1,273 @@
+{
+  "arms": {
+    "once_raw": {
+      "n": 400,
+      "correct": 278,
+      "acc": 0.695,
+      "nll": 0.8716,
+      "brier": 0.4309,
+      "mean_p_Lq": 0.5752,
+      "mean_p_Lp": 0.0927,
+      "argmax_Lp": 17,
+      "by_skill": {
+        "arithmetic_symbolic": {
+          "correct": 27,
+          "n": 48,
+          "acc": 0.5625
+        },
+        "code_execution": {
+          "correct": 16,
+          "n": 48,
+          "acc": 0.3333
+        },
+        "policy_entailment": {
+          "correct": 62,
+          "n": 80,
+          "acc": 0.775
+        },
+        "rare_positive": {
+          "correct": 27,
+          "n": 40,
+          "acc": 0.675
+        },
+        "retrieval_catalog": {
+          "correct": 37,
+          "n": 56,
+          "acc": 0.6607
+        },
+        "state_workflow": {
+          "correct": 48,
+          "n": 64,
+          "acc": 0.75
+        },
+        "tool_selection": {
+          "correct": 61,
+          "n": 64,
+          "acc": 0.9531
+        }
+      },
+      "retrieval_le68": {
+        "correct": 23,
+        "n": 28
+      },
+      "retrieval_ge69": {
+        "correct": 14,
+        "n": 28
+      },
+      "rare_positive": {
+        "tp": 3,
+        "fp": 10,
+        "fn": 3,
+        "precision": 0.2308,
+        "recall": 0.5,
+        "f1": 0.3158
+      }
+    },
+    "exact_lastmap": {
+      "n": 393,
+      "correct": 317,
+      "acc": 0.8066,
+      "nll": 0.5844,
+      "brier": 0.2998,
+      "mean_p_Lq": 0.6936,
+      "mean_p_Lp": 0.0719,
+      "argmax_Lp": 15,
+      "by_skill": {
+        "arithmetic_symbolic": {
+          "correct": 30,
+          "n": 48,
+          "acc": 0.625
+        },
+        "code_execution": {
+          "correct": 18,
+          "n": 48,
+          "acc": 0.375
+        },
+        "policy_entailment": {
+          "correct": 73,
+          "n": 80,
+          "acc": 0.9125
+        },
+        "rare_positive": {
+          "correct": 39,
+          "n": 40,
+          "acc": 0.975
+        },
+        "retrieval_catalog": {
+          "correct": 47,
+          "n": 49,
+          "acc": 0.9592
+        },
+        "state_workflow": {
+          "correct": 46,
+          "n": 64,
+          "acc": 0.7188
+        },
+        "tool_selection": {
+          "correct": 64,
+          "n": 64,
+          "acc": 1.0
+        }
+      },
+      "retrieval_le68": {
+        "correct": 28,
+        "n": 28
+      },
+      "retrieval_ge69": {
+        "correct": 19,
+        "n": 21
+      },
+      "rare_positive": {
+        "tp": 6,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.8571,
+        "recall": 1.0,
+        "f1": 0.9231
+      }
+    },
+    "rotated_lastmap": {
+      "n": 249,
+      "correct": 173,
+      "acc": 0.6948,
+      "nll": 0.9136,
+      "brier": 0.4422,
+      "mean_p_Lq": 0.5782,
+      "mean_p_Lp": 0.1679,
+      "argmax_Lp": 25,
+      "by_skill": {
+        "arithmetic_symbolic": {
+          "correct": 26,
+          "n": 48,
+          "acc": 0.5417
+        },
+        "code_execution": {
+          "correct": 19,
+          "n": 48,
+          "acc": 0.3958
+        },
+        "policy_entailment": {
+          "correct": 32,
+          "n": 40,
+          "acc": 0.8
+        },
+        "retrieval_catalog": {
+          "correct": 35,
+          "n": 49,
+          "acc": 0.7143
+        },
+        "tool_selection": {
+          "correct": 61,
+          "n": 64,
+          "acc": 0.9531
+        }
+      },
+      "retrieval_le68": {
+        "correct": 23,
+        "n": 28
+      },
+      "retrieval_ge69": {
+        "correct": 12,
+        "n": 21
+      },
+      "rare_positive": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "keep_letters_lastmap": {
+      "n": 249,
+      "correct": 195,
+      "acc": 0.7831,
+      "nll": 0.7215,
+      "brier": 0.3577,
+      "mean_p_Lq": 0.682,
+      "mean_p_Lp": 0.072,
+      "argmax_Lp": 14,
+      "by_skill": {
+        "arithmetic_symbolic": {
+          "correct": 32,
+          "n": 48,
+          "acc": 0.6667
+        },
+        "code_execution": {
+          "correct": 18,
+          "n": 48,
+          "acc": 0.375
+        },
+        "policy_entailment": {
+          "correct": 34,
+          "n": 40,
+          "acc": 0.85
+        },
+        "retrieval_catalog": {
+          "correct": 47,
+          "n": 49,
+          "acc": 0.9592
+        },
+        "tool_selection": {
+          "correct": 64,
+          "n": 64,
+          "acc": 1.0
+        }
+      },
+      "retrieval_le68": {
+        "correct": 28,
+        "n": 28
+      },
+      "retrieval_ge69": {
+        "correct": 19,
+        "n": 21
+      },
+      "rare_positive": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "paired": {
+    "rotated_lastmap_vs_exact_lastmap": {
+      "n": 249,
+      "fixes": 15,
+      "harms": 36,
+      "net": -21
+    },
+    "keep_letters_lastmap_vs_exact_lastmap": {
+      "n": 249,
+      "fixes": 17,
+      "harms": 16,
+      "net": 1
+    },
+    "rotated_lastmap_vs_keep_letters_lastmap": {
+      "n": 249,
+      "fixes": 5,
+      "harms": 27,
+      "net": -22
+    },
+    "exact_lastmap_vs_once_raw": {
+      "n": 393,
+      "fixes": 54,
+      "harms": 12,
+      "net": 42
+    }
+  },
+  "elapsed_seconds": 258.67,
+  "limit_tokens": 3072,
+  "model": "work/kas-4b",
+  "split": "work/gate2/dev.jsonl",
+  "skipped_over_limit": {
+    "once_raw": 0,
+    "exact_lastmap": 7,
+    "rotated_lastmap": 7,
+    "keep_letters_lastmap": 7
+  },
+  "caveat": "Frozen Kas v1 evaluated on synthetic Gate 2 dev split only; not a leaderboard or paper claim."
+}
