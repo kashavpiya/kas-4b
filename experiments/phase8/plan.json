@@ -1,0 +1,66 @@
+{
+  "config": {
+    "num_layers": 32,
+    "fine_tune_type": "lora",
+    "lora_parameters": {
+      "rank": 16,
+      "scale": 2.0,
+      "dropout": 0.0,
+      "keys": [
+        "self_attn.q_proj",
+        "self_attn.v_proj"
+      ]
+    }
+  },
+  "inputs": {
+    "targeted": "a438b65aa33c58118a9db705768cd7af886e57c4bf0256d8ed706483acd5efb7",
+    "control": "16d3169d2ca14b2b2ff1c223bb38cf65637c6feeb91f9284f9d9d4216d01fbb5",
+    "dev": "5e5d48e17587b1a52049975a2c21eca185b2e02eaf858cecb08d18a730c0482d",
+    "phase4": "859105fa952a1db61194b665a405e37aa377c34e6cd38f4bcde88d0c5d3ed19a",
+    "phase5": "46ae19350f50595b1fdf960c22b65fc1c56331c2ce5e9c69e59defc3739024f9"
+  },
+  "seeds": {
+    "2512": {
+      "parent_sha256": "546cdedcfafc973731c32743321ceed3b774c4c5a21f497d05c3d529528c00e8",
+      "pairing": "1f95980ce62ec730e6bb479a6a1e2e3ee89ca7f8e125995bc6efcc448e75a785",
+      "targeted": {
+        "sha256": "fbeb888f4f5c6d5fd6ce29aa1ba0f78e94863ce116fafa14d5f8c787693e2fb2",
+        "tokens": 255208,
+        "rotations": 539
+      },
+      "control": {
+        "sha256": "baa63c607690582433175e97f333aacfed54c70297d304136f5a0ecb6c7cb8dc",
+        "tokens": 248296,
+        "rotations": 539
+      }
+    },
+    "2513": {
+      "parent_sha256": "b2f4bdbb1616bb26c88b4cf74853dce992d42a820ffbca2ea97ccbb55e54a96a",
+      "pairing": "ef1a96dae65af241d0053d3072a484ea9ffbe23324b1f0214aafbaa8c4a80b8d",
+      "targeted": {
+        "sha256": "5ebdde327f5bf94412e1123f40d015e0b3f95e6ad6b742b3ba166bfe560dcd0d",
+        "tokens": 255208,
+        "rotations": 503
+      },
+      "control": {
+        "sha256": "a49729f7a228f980c65fdcfed409ebd9e00f88f54fd9432a90973d6a7392ff82",
+        "tokens": 248296,
+        "rotations": 503
+      }
+    },
+    "2514": {
+      "parent_sha256": "daed2624b5da1094b89fd1b23808ec9cbede8668223cd87f95943cd0baf7353f",
+      "pairing": "9a139fcd294963d0616b6572405b1987c5a66a65a40c6bc233d6dc0f5acb264d",
+      "targeted": {
+        "sha256": "c67232f31b0d7598bb3f852fe23dd66ee3c9dc8559cf6c62dd3c7c9c43409bd0",
+        "tokens": 255208,
+        "rotations": 497
+      },
+      "control": {
+        "sha256": "db9fc5b8c15f041cd68fd2e53e67ab27721691f7b93bfaabb9dc9669f36eb211",
+        "tokens": 248296,
+        "rotations": 497
+      }
+    }
+  }
+}
