@@ -1,0 +1,15 @@
+{
+  "families": [
+    "shifts",
+    "ballots",
+    "playlist",
+    "transfers",
+    "clock",
+    "fares",
+    "pace",
+    "mixtures"
+  ],
+  "scenarios_per_family": 24,
+  "rows": 384,
+  "sha256": "048a361e1bfc6b50eb75d967b2fa9d11305af030b22a147cbe56420bd37a1c35"
+}
