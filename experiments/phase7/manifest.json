@@ -1,0 +1,44 @@
+{
+  "targeted": {
+    "rows": 1024,
+    "sha256": "a438b65aa33c58118a9db705768cd7af886e57c4bf0256d8ed706483acd5efb7",
+    "lengths": {
+      "exact_qq": {
+        "max_tokens": 284,
+        "tokens": 255208
+      },
+      "mixed_pq": {
+        "max_tokens": 284,
+        "tokens": 255208
+      }
+    }
+  },
+  "control": {
+    "rows": 1024,
+    "sha256": "16d3169d2ca14b2b2ff1c223bb38cf65637c6feeb91f9284f9d9d4216d01fbb5",
+    "lengths": {
+      "exact_qq": {
+        "max_tokens": 276,
+        "tokens": 248296
+      },
+      "mixed_pq": {
+        "max_tokens": 276,
+        "tokens": 248296
+      }
+    }
+  },
+  "dev": {
+    "rows": 256,
+    "sha256": "5e5d48e17587b1a52049975a2c21eca185b2e02eaf858cecb08d18a730c0482d",
+    "lengths": {
+      "exact_qq": {
+        "max_tokens": 278,
+        "tokens": 63240
+      },
+      "mixed_pq": {
+        "max_tokens": 278,
+        "tokens": 63240
+      }
+    }
+  }
+}
