@@ -37,3 +37,12 @@ def test_stratified_interval():
     x = np.zeros((3,4,12))
     x[:,0] = 1
     assert estimate(x)["ci95"]==[.25,.25]
+
+
+def test_semantic_ensemble_and_ties():
+    from experiments.phase11.ensemble import combine
+    rows = [r for r in generate() if r["block"]==0 and r["view"]=="expression"]
+    fixed = {digest(r["questions"]):[1,0,0,0] for r in rows}
+    assert combine(rows,fixed)==(.25,True)
+    perfect = {digest(r["questions"]):np.eye(4)[KEYS.index(r["expected"]["q"])].tolist() for r in rows}
+    assert combine(rows,perfect)==(1.,False)
