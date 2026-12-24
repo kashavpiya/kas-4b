@@ -170,7 +170,7 @@ if __name__ == "__main__":
     prepare()
 
 
-def evaluate(name):
+def evaluate(name, *, replay_adapter=None):
     import mlx.core as mx
 
     from experiments.phase16.calibrate import load_candidate
@@ -179,7 +179,10 @@ def evaluate(name):
     assert sha(DIR / "items.jsonl") == spec["sha256"]
     rows = read(DIR / "items.jsonl")
     adapter = None
-    if name == "4008":
+    if replay_adapter is not None:
+        assert name in {"early-3512", "early-5000"}
+        adapter = replay_adapter
+    elif name == "4008":
         adapter = source(REPO, REV, "early/4008/adapter_model.safetensors")
         assert (
             sha(adapter)

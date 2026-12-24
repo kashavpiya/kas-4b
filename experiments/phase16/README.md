@@ -44,3 +44,21 @@ The 4,008 checkpoint was selected on synthetic development accuracy. Calibrate b
 ```
 
 The first step uses the earlier MMLU panels and requires the existing curve directories. The inference steps run in separate processes. The report verifies prompt-token hashes and answer invariance before calculating paired differences. Source questions and individual predictions stay local under work/phase16/headtohead.
+
+## Replay calibration at 3,512 and 5,000*
+
+The asterisk denotes the adapter from early/5000. It differs from runs/5000. The two new candidates use the same 400-item fit split, 70 held-out MMLU items and separate 1,000-item comparison as 4,008. The temperature minimizes mean log loss on the fit split only. The comparison panel has already been inspected in previous experiments. Treat these results as exploratory development evidence.
+
+With the earlier panels, reference predictions and private weights available, run from the repository root.
+
+```sh
+for cursor in 3512 5000; do
+  .venv/bin/python -m experiments.phase16.replay_calibration "$cursor" || break
+  .venv/bin/python -c "from experiments.phase16.headtohead import evaluate; from experiments.phase16.replay_calibration import adapter_for; evaluate('early-$cursor', replay_adapter=adapter_for('$cursor'))" || break
+done
+.venv/bin/python -m experiments.phase16.replay_report
+```
+
+Local temperatures and the comparison are under work/phase16/replay-calibration. Confidence and calibration metrics use only the four allowed labels. All paired intervals use the same within-source resampling as the initial comparison. No change to engine defaults.
+
+[Results](replay_results.json) on the 1,000-item panel favored 5,000* among v2 candidates by observed accuracy (83.2%) and scaled log loss (0.532). Its accuracy difference from 4,008 was +0.5 percentage points with a paired 95% interval of −0.5 to +1.5. Both new temperatures improved log loss and Brier score but left mean confidence below accuracy. For 5,000*, ten-bin calibration error rose slightly from 10.67% to 11.13%. Retain native v1 (85.2%, log loss 0.429).
