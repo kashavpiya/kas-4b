@@ -12,13 +12,17 @@ from experiments.phase16.build import ROOT
 REPO = "kpiya/kas-v2-phase16-private"
 
 
-def launch():
+def launch(curve=False):
     api = HfApi(token=True)
     path = ROOT / "budget.json"
     with (ROOT / "probe.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         cfg = json.loads(path.read_text())
-        assert cfg["committed_cents"] == 22 and "run" not in cfg
+        if curve:
+            assert cfg["committed_cents"] == 759 and "curve_id" not in cfg
+            assert api.inspect_job(job_id=cfg["run"]).status.stage == "CANCELED"
+        else:
+            assert cfg["committed_cents"] == 22 and "run" not in cfg
         assert api.whoami()["name"] == "kpiya" and api.dataset_info(REPO).private
         assert api.inspect_job(job_id=cfg["probe"]).status.stage == "COMPLETED"
         assert "PASS 16 seconds" in (ROOT / "probe.log").read_text()
@@ -30,27 +34,49 @@ def launch():
             "minute",
         )
         credits = api.get_credits()
-        assert (
-            credits.billing_mode == "prepaid"
-            and abs(credits.balance_usd - 13.72251) < 0.00001
+        assert credits.billing_mode == "prepaid" and (
+            curve or abs(credits.balance_usd - 13.72251) < 0.00001
         )
-        minutes = 565
+        minutes = 180 if curve else 565
         cents = ((minutes + 1) * 80 + 59) // 60
         assert (
-            cents + 4 <= cfg["limit_cents"] - cfg["reserve_cents"]
+            cents + cfg["committed_cents"] <= cfg["limit_cents"] - cfg["reserve_cents"]
             and credits.balance_usd - cents / 100 >= 6
         )
         rev = (ROOT / "revision").read_text()
-        assert api.dataset_info(REPO).sha == rev
+        extra = {}
+        if curve:
+            checkpoint = "7fba240b191652df9a804beb5e320e7d9735cc0f"
+            assert rev == "e3a27e948db7f23366678a123a31f6e7fcb62d55"
+            files = api.list_repo_files(REPO, repo_type="dataset", revision=checkpoint)
+            assert "runs/5000/resume.pt" in files
+            assert not any(
+                f.startswith("curve/")
+                for f in api.list_repo_files(REPO, repo_type="dataset")
+            )
+            extra = {"RESUME": "5000", "RESUME_REV": checkpoint, "CURVE": "1"}
+        else:
+            assert api.dataset_info(REPO).sha == rev
         script = Path(__file__).with_name("train.py").read_text()
         compile(script, "train.py", "exec")
-        cfg.update(
-            probe_cents=4,
-            committed_cents=cents + 4,
-            run="pending",
-            minutes=minutes,
-            run_before=credits.balance_usd,
-        )
+        key = "curve_id" if curve else "run"
+        if curve:
+            used = round((cfg["before_usd"] - credits.balance_usd) * 100)
+            assert 0 <= used <= cfg["committed_cents"]
+            cfg.update(
+                curve_before=credits.balance_usd,
+                previous_cents=used,
+                curve_minutes=minutes,
+                committed_cents=used + cents,
+            )
+        else:
+            cfg.update(
+                probe_cents=4,
+                committed_cents=cents + 4,
+                minutes=minutes,
+                run_before=credits.balance_usd,
+            )
+        cfg[key] = "pending"
 
         def save():
             tmp = path.with_suffix(".tmp")
@@ -66,6 +92,7 @@ def launch():
                 'pip install -q transformers==4.55.4 peft==0.17.1 accelerate==1.10.1 && python -u -c "$SCRIPT"',
             ],
             env={
+                **extra,
                 "SCRIPT": script,
                 "REPO": REPO,
                 "REV": rev,
@@ -77,7 +104,7 @@ def launch():
             timeout=minutes * 60,
             attempts=1,
         )
-        cfg["run"] = job.id
+        cfg[key] = job.id
         save()
         print(job.url)
 

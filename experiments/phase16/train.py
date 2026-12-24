@@ -16,6 +16,8 @@ from peft import (
 )
 from transformers import AutoModel
 
+curve = os.getenv("CURVE") == "1"
+prefix = "curve" if curve else "runs"
 repo = os.environ["REPO"]
 revision = os.environ["REV"]
 api = HfApi(token=True)
@@ -118,7 +120,7 @@ def save(cursor, evaluate):
         repo_id=repo,
         repo_type="dataset",
         folder_path=folder,
-        path_in_repo=f"runs/{cursor}",
+        path_in_repo=f"{prefix}/{cursor}",
     )
     print("saved", cursor, flush=True)
 
@@ -128,9 +130,15 @@ if os.getenv("RESUME"):
     cursor = restore(
         fetch("runs/" + os.environ["RESUME"] + "/resume.pt", os.environ["RESUME_REV"])
     )
+if curve:
+    assert cursor == 5000
+    print("Restored 5000 and optimizer", len(opt.state), flush=True)
+    assert len(opt.state) == 144
+targets = list(range(5500, 10001, 500)) + [11000, 12000, 13000, 14000, 15000]
 start = time.monotonic()
 initial = cursor
-for stop in (1000, 5000, 12700, 25000, 35000, 50000):
+stops = (12700, 15004) if curve else (1000, 5000, 12700, 25000, 35000, 50000)
+for stop in stops:
     if cursor >= stop:
         continue
     while cursor < stop:
@@ -168,4 +176,8 @@ for stop in (1000, 5000, 12700, 25000, 35000, 50000):
         if time.monotonic() - start > int(os.environ["STOP_SECONDS"]):
             save(cursor, cursor == stop)
             raise SystemExit
+        if curve and targets and cursor >= targets[0]:
+            targets.pop(0)
+            if cursor != stop:
+                save(cursor, True)
     save(cursor, True)
