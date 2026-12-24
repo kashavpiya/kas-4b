@@ -28,3 +28,5 @@ The separate replay restores runs/5000 with optimizer state from private revisio
 ## Revised replay boundary
 
 Stop the existing replay after the private 10,008 upload. The local handoff module checks remote files every ten seconds and waits for confirmed cancellation before requesting one 120-minute L4 replay from the original 1,000 checkpoint. Keep the Mac online for the switch. The remote 5K–15K job itself has no new stop rule. The early replay uses the original 16-example updates through 5,000, evaluating after each 500-example target under early/. The dashboard marks its 5,000 score with an asterisk to distinguish it from the original. No second submission if early_id is present, including pending.
+
+The immediate switch superseded the 10K guard. The last verified checkpoint was 9,000, and the original 1K–5K replay was submitted after cancellation. The launcher also accepts low L4 availability at the same verified rate. Do not restart the handoff.

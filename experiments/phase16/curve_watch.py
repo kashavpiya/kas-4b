@@ -83,6 +83,6 @@ def curve_snapshot(api, cfg):
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
-    lines.append("Refresh 60s  |  * replayed 5K  |  10K stop, then 1K-5K")
+    lines.append("Refresh 60s  |  * replayed 5K  |  1K-5K sweep  |  2h cap")
     lines.append(job.url)
     return "\n".join(lines)

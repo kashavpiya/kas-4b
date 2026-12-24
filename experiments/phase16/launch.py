@@ -23,7 +23,9 @@ def launch(curve=False, early=False):
             assert "early_id" not in cfg
             assert cfg["curve_id"] == "6b2cb2deb24e6835cb63160b"
             assert api.inspect_job(job_id=cfg["curve_id"]).status.stage == "CANCELED"
-            assert cfg.get("verified_10008")
+            assert cfg.get("verified_10008") or (
+                cfg.get("manual_switch_at") == 9000 and cfg.get("verified_9000")
+            )
         elif curve:
             assert cfg["committed_cents"] == 759 and "curve_id" not in cfg
             assert api.inspect_job(job_id=cfg["run"]).status.stage == "CANCELED"
@@ -34,11 +36,8 @@ def launch(curve=False, early=False):
         assert "PASS 16 seconds" in (ROOT / "probe.log").read_text()
         check_queue(api)
         hw = next(h for h in api.list_jobs_hardware() if h.name == "l4x1")
-        assert (hw.availability, hw.unit_cost_micro_usd, hw.unit_label) == (
-            "available",
-            13333,
-            "minute",
-        )
+        assert hw.availability in {"available", "low"}
+        assert (hw.unit_cost_micro_usd, hw.unit_label) == (13333, "minute")
         credits = api.get_credits()
         assert credits.billing_mode == "prepaid" and (
             curve or abs(credits.balance_usd - 13.72251) < 0.00001
