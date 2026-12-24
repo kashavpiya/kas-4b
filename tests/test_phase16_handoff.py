@@ -25,7 +25,7 @@ def test_guard_requires_complete_upload_and_confirmed_stop(monkeypatch, tmp_path
         assert not handoff.check(api)
         api.cancel_job.assert_not_called()
         info.siblings.append(
-            SimpleNamespace(rfilename="curve/9000/" + f, size=300000000)
+            SimpleNamespace(rfilename="curve/10008/" + f, size=300000000)
         )
     assert not handoff.check(api)
     api.cancel_job.assert_called_once_with(job_id=handoff.JOB)

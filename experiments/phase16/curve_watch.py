@@ -11,9 +11,9 @@ from experiments.phase16.watch import REPO, ROOT, Path, accuracy, hf_hub_downloa
 def curve_snapshot(api, cfg):
     early = cfg.get("early_id")
     if early == "pending":
-        return "9K saved. Reserving 1K-5K replay."
+        return "10K saved. Reserving 1K-5K replay."
     job = api.inspect_job(job_id=early or cfg["curve_id"])
-    label = "1K-5K REPLAY" if early else "5K-9K REPLAY"
+    label = "1K-5K REPLAY" if early else "5K-10K REPLAY"
     info = api.dataset_info(REPO, files_metadata=True)
     saved = {s.rfilename for s in info.siblings if s.size}
     out = ROOT / "curve"
@@ -83,6 +83,6 @@ def curve_snapshot(api, cfg):
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
-    lines.append("Refresh 60s  |  * replayed 5K  |  9K stop, then 1K-5K")
+    lines.append("Refresh 60s  |  * replayed 5K  |  10K stop, then 1K-5K")
     lines.append(job.url)
     return "\n".join(lines)

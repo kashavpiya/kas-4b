@@ -1,4 +1,4 @@
-"""One-shot local guard for the 9K to 1K handoff."""
+"""One-shot local guard for the 10K to 1K handoff."""
 
 import fcntl
 import json
@@ -16,7 +16,7 @@ BUDGET = ROOT / "budget.json"
 def complete(info):
     files = {s.rfilename: s.size for s in info.siblings}
     return all(
-        files.get("curve/9000/" + name, 0) >= size
+        files.get("curve/10008/" + name, 0) >= size
         for name, size in [
             ("adapter_model.safetensors", 94000000),
             ("resume.pt", 280000000),
@@ -35,10 +35,10 @@ def check(api):
     info = api.dataset_info(REPO, files_metadata=True)
     assert info.private
     stage = api.inspect_job(job_id=JOB).status.stage
-    print(datetime.now().isoformat(), stage, "9K saved", complete(info), flush=True)
+    print(datetime.now().isoformat(), stage, "10K saved", complete(info), flush=True)
     if not complete(info):
         if stage != "RUNNING":
-            raise RuntimeError("Replay stopped before 9K")
+            raise RuntimeError("Replay stopped before 10K")
         return False
     if stage == "RUNNING":
         api.cancel_job(job_id=JOB)
@@ -50,7 +50,7 @@ def check(api):
         cfg = json.loads(BUDGET.read_text())
         if "early_id" in cfg:
             return True
-        cfg["verified_9000"] = info.sha
+        cfg["verified_10008"] = info.sha
         tmp = BUDGET.with_suffix(".tmp")
         tmp.write_text(json.dumps(cfg) + "\n")
         tmp.replace(BUDGET)

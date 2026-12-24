@@ -23,7 +23,7 @@ def launch(curve=False, early=False):
             assert "early_id" not in cfg
             assert cfg["curve_id"] == "6b2cb2deb24e6835cb63160b"
             assert api.inspect_job(job_id=cfg["curve_id"]).status.stage == "CANCELED"
-            assert cfg.get("verified_9000")
+            assert cfg.get("verified_10008")
         elif curve:
             assert cfg["committed_cents"] == 759 and "curve_id" not in cfg
             assert api.inspect_job(job_id=cfg["run"]).status.stage == "CANCELED"
