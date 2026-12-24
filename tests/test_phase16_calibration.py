@@ -20,3 +20,17 @@ def test_probability_scores():
     assert m["ece"] == 0.25
     assert m["brier"] == 0.625
     assert np.isclose(m["loss"], -np.log(0.75 * 0.25) / 2)
+
+
+def test_subject_split_and_overconfident_fit():
+    from experiments.phase16.calibrate_4008 import fit, split
+
+    rows = [{"domain": str(i % 6)} for i in range(24)]
+    mask = split(rows)
+    assert mask.sum() == 8
+    assert np.array_equal(mask[:6], mask[6:12])
+    p = np.tile([0.99, 0.01], (4, 1))
+    y = np.array([0, 0, 0, 1])
+    t = fit(p, y)
+    assert t > 1
+    assert abs(scale(p, t)[0, 0] - 0.75) < 0.001

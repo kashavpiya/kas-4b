@@ -30,3 +30,17 @@ The separate replay restores runs/5000 with optimizer state from private revisio
 Stop the existing replay after the private 10,008 upload. The local handoff module checks remote files every ten seconds and waits for confirmed cancellation before requesting one 120-minute L4 replay from the original 1,000 checkpoint. Keep the Mac online for the switch. The remote 5K–15K job itself has no new stop rule. The early replay uses the original 16-example updates through 5,000, evaluating after each 500-example target under early/. The dashboard marks its 5,000 score with an asterisk to distinguish it from the original. No second submission if early_id is present, including pending.
 
 The immediate switch superseded the 10K guard. The last verified checkpoint was 9,000, and the original 1K–5K replay was submitted after cancellation. The launcher also accepts low L4 availability at the same verified rate. Do not restart the handoff.
+
+## Four-condition local comparison
+
+The 4,008 checkpoint was selected on synthetic development accuracy. Calibrate both models on the same 400 MMLU validation items and keep that temperature fixed on the new panel. Use the existing virtual environment on the Mac, with the phase work directories and private checkpoint access.
+
+```sh
+.venv/bin/python -m experiments.phase16.calibrate_4008
+.venv/bin/python -m experiments.phase16.headtohead
+.venv/bin/python -c 'from experiments.phase16.headtohead import evaluate; evaluate("v1")'
+.venv/bin/python -c 'from experiments.phase16.headtohead import evaluate; evaluate("4008")'
+.venv/bin/python -m experiments.phase16.headtohead_report
+```
+
+The first step uses the earlier MMLU panels and requires the existing curve directories. The inference steps run in separate processes. The report verifies prompt-token hashes and answer invariance before calculating paired differences. Source questions and individual predictions stay local under work/phase16/headtohead.

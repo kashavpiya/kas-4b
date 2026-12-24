@@ -99,15 +99,17 @@ def select(extra=False):
     return rows
 
 
-def score(name, rows):
+def load_candidate(name, adapter=None):
     import mlx.core as mx
     from mlx import nn
     from mlx_lm import load
 
     model, tok = load("work/kas-4b" if name == "v1" else "work/gate4/base")
-    if name == "5k":
+    if name == "5k" or adapter is not None:
         w = mx.load(
-            hf_hub_download(
+            str(adapter)
+            if adapter is not None
+            else hf_hub_download(
                 REPO, "runs/5000/adapter_model.safetensors", repo_type="dataset"
             )
         )
@@ -136,10 +138,19 @@ def score(name, rows):
                         f"base_model.model.layers.{i}.self_attn.{proj}",
                     ),
                 )
+    return model, tok
+
+
+def score(name, rows, *, adapter=None, output=None):
+    import mlx.core as mx
+
+    model, tok = load_candidate(name, adapter)
     labels, codes = alphabet(tok)
     head = model.model.embed_tokens.weight[mx.array(codes[:4])]
     result = []
-    for row in rows:
+    for index, row in enumerate(rows):
+        if adapter is not None and index % 50 == 0:
+            print("Scoring", index, "of", len(rows), flush=True)
         q = row["questions"]["q"]
         payload, keys = build_payload(
             {}, "choice", q["instructions"], q["criteria"], labels
@@ -150,7 +161,7 @@ def score(name, rows):
         )
         logits = model.model(mx.array([ids]))[0, -1] @ head.T
         result.append(mx.softmax(logits.astype(mx.float32)).tolist())
-    (OUT / (name + ".json")).write_text(json.dumps(result))
+    ((output or OUT) / (name + ".json")).write_text(json.dumps(result))
     return np.array(result)
 
 
