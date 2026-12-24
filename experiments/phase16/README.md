@@ -1,4 +1,8 @@
-# Phase 16 preparation
+# Phase 16 · Closed
+
+V1 remains the official release. See the [final report](../../TECHNICAL_REPORT.md) and [offline reproduction guide](REPRODUCE.md). The launch and handoff descriptions below record past experiments. No worker or restart is required.
+
+## Preparation
 
 Run from the repository root with the existing virtual environment and pinned Gate 4 Qwen3-4B tokenizer. Keep local material under work/phase16.
 

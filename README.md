@@ -6,6 +6,10 @@ Qwen/Qwen3-4B fine-tuned with LoRA · **Score: 40.1**
 
 ---
 
+## Release status
+
+**Kas-4B v1 remains the official release.** The v2 study closed on 24 December 2026. The candidate adapters remain research checkpoints. See the [research summary](research.md), [technical report](TECHNICAL_REPORT.md) and [reproduction guide](experiments/phase16/REPRODUCE.md).
+
 ## Decision Index 0.2.1 — Competitive Landscape
 
 Includes models currently on the board and all pending PR submissions as of 2026-10-04.

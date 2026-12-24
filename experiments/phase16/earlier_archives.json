@@ -1,0 +1,35 @@
+{
+  "work/gate4/kas4b-gate4-pilot.zip": {
+    "sha256": "b3c0ddccd644a1628512178a377e0385f08c9b18fbda02e8e1c7dc4410371cc3",
+    "files": [
+      "seed2512/mixed_pq/adapters.safetensors",
+      "seed2512/exact_qq/adapters.safetensors"
+    ]
+  },
+  "work/gate4/kas4b-gate4-phase2.zip": {
+    "sha256": "f457b52808d5b91d2512a1ae61476d9ab7c1d8f88abb599c390844b95f6f0a4d",
+    "files": [
+      "work/gate4/seed2513/exact_qq/adapters.safetensors",
+      "work/gate4/seed2513/mixed_pq/adapters.safetensors",
+      "work/gate4/seed2514/exact_qq/adapters.safetensors",
+      "work/gate4/seed2514/mixed_pq/adapters.safetensors",
+      "work/gate4/q35_seed2512/exact_qq/adapters.safetensors",
+      "work/gate4/q35_seed2512/mixed_pq/adapters.safetensors",
+      "work/gate4/q35_seed2513/exact_qq/adapters.safetensors",
+      "work/gate4/q35_seed2513/mixed_pq/adapters.safetensors",
+      "work/gate4/q35_seed2514/exact_qq/adapters.safetensors",
+      "work/gate4/q35_seed2514/mixed_pq/adapters.safetensors"
+    ]
+  },
+  "work/phase8/kas4b-phase8.zip": {
+    "sha256": "25f4877faeb154438c4ea4757bf90c88887ce94171c12b27d60a9d5d175307e7",
+    "files": [
+      "work/phase8/2512/control/adapters.safetensors",
+      "work/phase8/2512/targeted/adapters.safetensors",
+      "work/phase8/2513/control/adapters.safetensors",
+      "work/phase8/2513/targeted/adapters.safetensors",
+      "work/phase8/2514/control/adapters.safetensors",
+      "work/phase8/2514/targeted/adapters.safetensors"
+    ]
+  }
+}
