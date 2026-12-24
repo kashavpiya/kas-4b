@@ -12,13 +12,19 @@ from experiments.phase16.build import ROOT
 REPO = "kpiya/kas-v2-phase16-private"
 
 
-def launch(curve=False):
+def launch(curve=False, early=False):
+    assert not early or curve
     api = HfApi(token=True)
     path = ROOT / "budget.json"
     with (ROOT / "probe.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         cfg = json.loads(path.read_text())
-        if curve:
+        if early:
+            assert "early_id" not in cfg
+            assert cfg["curve_id"] == "6b2cb2deb24e6835cb63160b"
+            assert api.inspect_job(job_id=cfg["curve_id"]).status.stage == "CANCELED"
+            assert cfg.get("verified_9000")
+        elif curve:
             assert cfg["committed_cents"] == 759 and "curve_id" not in cfg
             assert api.inspect_job(job_id=cfg["run"]).status.stage == "CANCELED"
         else:
@@ -37,7 +43,7 @@ def launch(curve=False):
         assert credits.billing_mode == "prepaid" and (
             curve or abs(credits.balance_usd - 13.72251) < 0.00001
         )
-        minutes = 180 if curve else 565
+        minutes = 120 if early else (180 if curve else 565)
         cents = ((minutes + 1) * 80 + 59) // 60
         assert (
             cents + cfg["committed_cents"] <= cfg["limit_cents"] - cfg["reserve_cents"]
@@ -49,26 +55,27 @@ def launch(curve=False):
             checkpoint = "7fba240b191652df9a804beb5e320e7d9735cc0f"
             assert rev == "e3a27e948db7f23366678a123a31f6e7fcb62d55"
             files = api.list_repo_files(REPO, repo_type="dataset", revision=checkpoint)
-            assert "runs/5000/resume.pt" in files
+            start = "1000" if early else "5000"
+            assert f"runs/{start}/resume.pt" in files
+            prefix = "early/" if early else "curve/"
             assert not any(
-                f.startswith("curve/")
+                f.startswith(prefix)
                 for f in api.list_repo_files(REPO, repo_type="dataset")
             )
-            extra = {"RESUME": "5000", "RESUME_REV": checkpoint, "CURVE": "1"}
+            extra = {"RESUME": start, "RESUME_REV": checkpoint, "CURVE": "1"}
         else:
             assert api.dataset_info(REPO).sha == rev
         script = Path(__file__).with_name("train.py").read_text()
         compile(script, "train.py", "exec")
-        key = "curve_id" if curve else "run"
+        key = "early_id" if early else ("curve_id" if curve else "run")
         if curve:
             used = round((cfg["before_usd"] - credits.balance_usd) * 100)
             assert 0 <= used <= cfg["committed_cents"]
-            cfg.update(
-                curve_before=credits.balance_usd,
-                previous_cents=used,
-                curve_minutes=minutes,
-                committed_cents=used + cents,
-            )
+            phase = "early" if early else "curve"
+            cfg[phase + "_before"] = credits.balance_usd
+            cfg[phase + "_minutes"] = minutes
+            cfg["previous_cents"] = used
+            cfg["committed_cents"] = used + cents
         else:
             cfg.update(
                 probe_cents=4,

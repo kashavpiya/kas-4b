@@ -17,7 +17,8 @@ from peft import (
 from transformers import AutoModel
 
 curve = os.getenv("CURVE") == "1"
-prefix = "curve" if curve else "runs"
+early = curve and os.getenv("RESUME") == "1000"
+prefix = "early" if early else ("curve" if curve else "runs")
 repo = os.environ["REPO"]
 revision = os.environ["REV"]
 api = HfApi(token=True)
@@ -131,13 +132,16 @@ if os.getenv("RESUME"):
         fetch("runs/" + os.environ["RESUME"] + "/resume.pt", os.environ["RESUME_REV"])
     )
 if curve:
-    assert cursor == 5000
-    print("Restored 5000 and optimizer", len(opt.state), flush=True)
+    assert cursor == (1000 if early else 5000)
+    print("Restored", cursor, "and optimizer", len(opt.state), flush=True)
     assert len(opt.state) == 144
 targets = list(range(5500, 10001, 500)) + [11000, 12000, 13000, 14000, 15000]
 start = time.monotonic()
 initial = cursor
 stops = (12700, 15004) if curve else (1000, 5000, 12700, 25000, 35000, 50000)
+if early:
+    targets = list(range(1500, 5000, 500))
+    stops = (5000,)
 for stop in stops:
     if cursor >= stop:
         continue
