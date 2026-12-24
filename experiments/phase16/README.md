@@ -1,0 +1,8 @@
+# Phase 16 preparation
+
+Run from the repository root with the existing virtual environment and pinned Gate 4 Qwen3-4B tokenizer. Keep local material under work/phase16.
+
+- Run `python -m experiments.phase16.build` to generate 50,000 synthetic examples with doubled Gate 2 quotas and mixed repeated views. The training file stores token IDs, zero-based target and option count. The manifest records the token alphabet and SHA-256 digests. The longest prompt has 5,097 tokens. No truncation.
+- This candidate uses binary approvals to avoid conflicting denial reasons, exact aspect extraction instead of binary sentiment, bounded modular loops and packing arithmetic. No teacher or external training corpus. Exact prompt checks cover Gate 2 train, dev and calibration. Template diversity, near duplicates and cross-edition overlap need further review before production use.
+- Run `python -m experiments.phase16.panel` to score frozen native v1 locally. The panel has 336 blocks of eight procedural questions, sharing random draws within each block. Compare mean accuracy with the same repeated prompts, bootstrap by block and report per-family changes. This diagnostic does not establish human-task transfer or release eligibility.
+- Run `python -m experiments.phase16.probe` for a local dry run. The separate dispatch function reserves a maximum of 22 cents before submission. The compatibility job tests the longest prompt, two optimizer updates and checkpoint reload. Discard probe weights. Reconcile billing and throughput before any continuation. Leave automatic recharge unchanged and preserve at least $6 in prepaid credits.
